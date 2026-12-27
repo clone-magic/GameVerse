@@ -1,4 +1,4 @@
-# 🎮 GameVerse
+# 🎮 ARCADE PARTY
 
 **An offline party game app for adults: team bonding, events and parties.**
 
@@ -98,7 +98,7 @@ Tabs cover Charades, Hangman, Truth & Lie, Who Am I, Kahoot, Describe & Guess, S
 
 ## 🎨 Themes
 
-Open **More → Themes**: Party Pop (default), Dark Professional, Urban Loft, Neumorphism and AMOLED.
+Open **More → Themes**: Party Pop (default), Ocean Splash, Mint Garden, Golden Hour, Berry Blush and Indigo Sky. Sound and vibration have separate switches there.
 
 ---
 
@@ -124,19 +124,3 @@ Open **More → Themes**: Party Pop (default), Dark Professional, Urban Loft, Ne
 - Chess rules: [chess.js](https://github.com/jhlywa/chess.js), BSD licence.
 
 Because Stockfish is included, sharing the app means following GPLv3: keep the credit, include the licence and make the source available. Check this before selling or publishing.
-
-### Console Commands (for developers)
-```javascript
-// Force reload all data from data.json
-localStorage.removeItem('arcadeGMData');
-localStorage.removeItem('arcadeBGQuestions');
-localStorage.removeItem('arcadePlayers');
-location.reload(true);
-
-// Reset only players and scores
-localStorage.removeItem('arcadePlayers');
-location.reload(true);
-
-// Clear all game data
-localStorage.clear();
-location.reload(true);
