@@ -121,6 +121,31 @@ Open **More → Themes**: Party Pop (default), Ocean Splash, Mint Garden, Golden
 
 ---
 
+## 🛠️ Developer console
+
+Open the browser console (F12) on the app and paste a command.
+
+```javascript
+// Force reload all game data
+localStorage.removeItem('arcadeGMData');
+localStorage.removeItem('arcadeBGQuestions');
+localStorage.removeItem('arcadeDataVersion');
+localStorage.removeItem('arcadePlayers');
+location.reload();
+
+// Reset only players and scores
+localStorage.removeItem('arcadePlayers');
+location.reload();
+
+// Clear all game data
+localStorage.clear();
+location.reload();
+```
+
+The first and last commands remove your Game Master additions, and the first also removes players. Export first if you want to keep them.
+
+---
+
 ## 📄 Credits and licence
 
 - Chess engine: [Stockfish.js](https://github.com/nmrugg/stockfish.js), **GPLv3**.
