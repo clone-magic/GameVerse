@@ -28,7 +28,7 @@ Built as a single HTML file. No installation needed. Works on phone, tablet and 
 | 🧠 Kahoot | Multiple-choice quiz, 314 questions |
 | 💬 Describe & Guess | Describe It, Rapid Fire, Don't Say It, Hard Mode |
 | 🐍 Snakes & Ladders | 2–8 players or 2–4 teams, 144 or 100 squares, with party squares |
-| 🏠 Ludo | 2–4 players or computer opponents, two dice. With 2 players, each controls two colours |
+| 🏠 Ludo | 2–4 players or computer opponents, two dice. A capture sends your token home. With 2 players, each controls two colours |
 | 🏙️ Nigerian Tycoon | 2–8 players, including computer players, buy, build and trade real Nigerian landmarks |
 | 🏰 Royal Clash | Chess |
 | 📝 Word Clash | Crossword-style word building |

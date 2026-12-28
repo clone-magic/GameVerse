@@ -2338,8 +2338,8 @@ body[data-spin="team"] #spinSetupBox, body[data-spin="team"] #spinMainBox { --ga
             <span class="age-icon">🔞</span>
             <h2>AGE VERIFICATION REQUIRED</h2>
             <p class="age-subtitle">
-                Spin the Bottle contains <strong>spicy, flirty, and steamy</strong> content<br>
-                suitable for <strong>25+</strong> audiences only.
+                This game has <strong>spicy, flirty, and steamy</strong> content<br>
+                suitable for <strong>18+</strong> audiences only.
             </p>
             <div class="age-warning">
                 ⚠️ The host must confirm ALL players are 18+ before proceeding.
@@ -10862,6 +10862,8 @@ openMindGames = function (tab) {
         dice.classList.remove('roll');
         if (game !== run) return;
         const roll = 1 + Math.floor(Math.random() * 6);
+        await dice3d([roll]);
+        if (game !== run) return;
         dice.textContent = FACES[roll - 1];
         say(`${token.name} rolled ${roll}.`);
         await sleep(400);
@@ -11008,7 +11010,7 @@ openMindGames = function (tab) {
     const HEX = { Red:'#dc2626', Green:'#15803d', Yellow:'#eab308', Blue:'#2563eb' };
     const TRACK = '1,6 2,6 3,6 4,6 5,6 6,5 6,4 6,3 6,2 6,1 6,0 7,0 8,0 8,1 8,2 8,3 8,4 8,5 9,6 10,6 11,6 12,6 13,6 14,6 14,7 14,8 13,8 12,8 11,8 10,8 9,8 8,9 8,10 8,11 8,12 8,13 8,14 7,14 6,14 6,13 6,12 6,11 6,10 6,9 5,8 4,8 3,8 2,8 1,8 0,8 0,7 0,6'.split(' ').map(x => x.split(',').map(Number));
     const START = [0, 13, 26, 39];
-    const SAFE = new Set(START.flatMap(s => [s, s + 8]));
+    const SAFE = new Set(START);
     const HOMEWAY = [n => [1 + n, 7], n => [7, 1 + n], n => [13 - n, 7], n => [7, 13 - n]];
     const YARD = [[0, 0], [9, 0], [9, 9], [0, 9]];
     const FINISH = [[6, 7], [7, 6], [8, 7], [7, 8]];
@@ -11113,7 +11115,9 @@ openMindGames = function (tab) {
         seats.filter(o => o.owner !== seat.owner).forEach(o => o.tokens.forEach((q, j) => { if (q >= 0 && q <= 50 && cellOf(o, q) === cellOf(seat, p)) hit.push({ o, j }); }));
         if (!hit.length) return;
         playSound('error');
-        say(`💥 ${seat.name} captures ${hit.map(h => h.o.name).join(' and ')}!`);
+        say(`💥 ${seat.name} captures ${hit.map(h => h.o.name).join(' and ')} and goes home!`);
+        // The token that captured finishes; the captured one starts again from the yard
+        seat.tokens[k] = 56;
         hit.forEach(({ o, j }) => { o.tokens[j] = -1; o.els[j].classList.add('fly'); });
         paint();
         await sleep(800);
@@ -11187,6 +11191,8 @@ openMindGames = function (tab) {
         boxes.forEach(b => b.classList.remove('roll'));
         if (game !== run) return;
         dice = [0, 1].map(() => ({ value: 1 + Math.floor(Math.random() * 6), used: false }));
+        await dice3d(dice.map(d => d.value));
+        if (game !== run) return;
         busy = false;
         picked = -1;
         paint();
@@ -11297,17 +11303,40 @@ openMindGames = function (tab) {
 #nt .n-card { width:min(100%,460px); max-height:86vh; overflow-y:auto; padding:18px; border-radius:22px; background:#fff; color:#14532d; display:flex; flex-direction:column; gap:8px; white-space:pre-line; }
 #nt .n-card button { flex:0 0 auto; min-height:48px; padding:8px 14px; border:2px solid #bbf7d0; background:#f0fdf4; color:#14532d; font-size:1rem !important; }
 #nt .n-band { min-height:56px; flex:0 0 auto; margin:-18px -18px 0; border-radius:22px 22px 0 0; display:grid; place-items:center; font-size:1.8rem; }
-@media (min-width:1000px) { #nt .n-play { display:grid; grid-template-columns:auto 340px; column-gap:24px; justify-content:center; align-content:center; } #nt .n-board { grid-column:1; grid-row:1 / 6; width:min(90vh,820px); } #nt .n-play > :not(.n-board):not(.n-pop) { grid-column:2; } }
+#nt .n-wrap { width:min(99vw,70vh,760px); aspect-ratio:1; overflow:auto; flex-shrink:0; border-radius:14px; box-shadow:0 14px 34px #0006; }
+#nt .n-wrap .n-board { width:100%; border:4px solid #fde68a; border-radius:14px; }
+#nt .n-sq small { font-size:1.55cqw; font-weight:900; color:#854d0e; }
+#nt .n-sq.cur { outline:3px solid #f59e0b; outline-offset:-3px; background:#fef9c3; }
+#nt .n-sq u { height:13%; }
+#nt .n-mid { background:radial-gradient(circle,#f0fdf4,#bbf7d0); }
+#nt .n-seats { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; width:min(99vw,760px); }
+#nt .n-seat { display:grid; grid-template-columns:auto 1fr; column-gap:8px; align-items:center; min-width:140px; padding:6px 12px; border:3px solid; border-radius:16px !important; background:#fff; color:#14532d; text-align:left; }
+#nt .n-seat b { grid-row:1 / 3; font-size:1.8rem; } #nt .n-seat span { font-size:14px; font-weight:800; } #nt .n-seat strong { font-size:1.05rem; }
+#nt .n-seat em { grid-column:1 / 3; display:flex; flex-wrap:wrap; gap:2px; min-height:8px; } #nt .n-seat i { width:10px; height:8px; border-radius:2px; }
+#nt .n-seat.now { background:#fef08a; box-shadow:0 0 0 3px #fde68a; } #nt .n-seat.out { opacity:.5; }
+#nt .n-own { padding:8px 12px; border-left:12px solid; border-radius:10px; background:#f0fdf4; font-weight:800; text-align:left; }
+#nt .n-view { z-index:5; }
+@media (max-width:599px) { #nt .n-wrap:not(.fit) .n-board { width:720px; } }
+@media (min-width:600px) { #nt .n-zoom { display:none; } }
+@media (min-width:1000px) {
+ #nt .n-play { display:grid; grid-template-columns:200px auto 200px; grid-template-rows:auto auto auto auto; column-gap:20px; row-gap:8px; justify-content:center; align-content:center; }
+ #nt .n-a { grid-column:1; grid-row:1; flex-direction:column; width:auto; align-self:center; } #nt .n-b { grid-column:3; grid-row:1; flex-direction:column; width:auto; align-self:center; }
+ #nt .n-wrap { grid-column:2; grid-row:1; width:min(68vh,760px); }
+ #nt .n-play > .n-status { grid-column:1 / 4; grid-row:2; } #nt .n-play > .n-row:not(.n-seats) { grid-column:1 / 4; }
+}
 </style>
 <button type="button" class="n-close" aria-label="Close">✕</button>
 <div class="n-setup"><h2>🏙️ Nigerian Tycoon</h2><div class="sx-card"></div><p class="n-note"></p><button type="button" class="n-main n-start">Start game</button></div>
 <div class="n-play" hidden>
-<div class="n-board"></div>
-<div class="n-list"></div>
+<div class="n-seats n-a"></div>
+<div class="n-wrap"><div class="n-board"></div></div>
+<button type="button" class="sx-chip n-zoom">🔍 Fit board</button>
+<div class="n-seats n-b"></div>
 <p class="n-status" aria-live="polite"></p>
 <div class="n-row"><button type="button" class="n-main" data-a="go">Roll dice</button><button type="button" class="sx-chip" data-a="manage">🏗️ Manage</button><button type="button" class="sx-chip" data-a="trade">🤝 Trade</button></div>
 <div class="n-row"><button type="button" class="sx-chip" data-a="end">🏁 Finish game</button></div>
 <div class="n-pop" hidden><div class="n-card"></div></div>
+<div class="n-pop n-view" hidden><div class="n-card"></div></div>
 </div>
 </div>
 <script>
@@ -11327,11 +11356,15 @@ openMindGames = function (tab) {
         'Chance': [['Advance to GO.', 'move', 0], ['Visit Mapo Hall.', 'move', 23], ['Visit Gurara Falls.', 'move', 11], ['Cross the Lekki-Ikoyi Bridge.', 'move', 39], ['Fly to Murtala Muhammed Airport.', 'move', 5],
             ['Go to the nearest airport. If owned, pay double rent.', 'airport'], ['Go to the nearest airport. If owned, pay double rent.', 'airport'], ['Go to the nearest utility. If owned, roll and pay 10 times the dice.', 'utility'],
             ['Your investment pays out. Collect ₦50.', 'cash', 50], ['Get out of jail free.', 'free'], ['Go back 3 spaces.', 'back', 3], ['Go straight to jail.', 'jail'],
-            ['General repairs: pay ₦25 per house and ₦100 per hotel.', 'repairs', 25, 100], ['Traffic fine. Pay ₦15.', 'cash', -15], ['You are elected chairman. Pay each player ₦50.', 'each', -50], ['Your building loan matures. Collect ₦150.', 'cash', 150]],
+            ['General repairs: pay ₦25 per house and ₦100 per hotel.', 'repairs', 25, 100], ['Traffic fine. Pay ₦15.', 'cash', -15], ['You are elected chairman. Pay each player ₦50.', 'each', -50], ['Your building loan matures. Collect ₦150.', 'cash', 150],
+            ['Your Nollywood film is a hit. Collect ₦300.', 'cash', 300], ['Tech startup funding lands. Collect ₦250.', 'cash', 250], ['December concert profits. Collect ₦120.', 'cash', 120], ['Flooded car repairs. Pay ₦150.', 'cash', -150],
+            ['Generator fuel for the month. Pay ₦80.', 'cash', -80], ['Visit Zuma Rock.', 'move', 14], ['Visit Aso Rock.', 'move', 34], ['You won the estate raffle. Each player gives you ₦25.', 'each', 25]],
         'Community Fund': [['Advance to GO.', 'move', 0], ['Bank error in your favour. Collect ₦200.', 'cash', 200], ['Doctor’s fee. Pay ₦50.', 'cash', -50], ['You sell some shares. Collect ₦50.', 'cash', 50],
             ['Get out of jail free.', 'free'], ['Go straight to jail.', 'jail'], ['Holiday savings mature. Collect ₦100.', 'cash', 100], ['Tax refund. Collect ₦20.', 'cash', 20],
             ['It’s your birthday: everyone gives you ₦10.', 'each', 10], ['Life insurance matures. Collect ₦100.', 'cash', 100], ['Hospital bill. Pay ₦100.', 'cash', -100], ['School fees. Pay ₦50.', 'cash', -50],
-            ['Consultancy fee. Collect ₦25.', 'cash', 25], ['Road repairs: pay ₦40 per house and ₦115 per hotel.', 'repairs', 40, 115], ['Second prize in a pageant. Collect ₦10.', 'cash', 10], ['You inherit ₦100.', 'cash', 100]]
+            ['Consultancy fee. Collect ₦25.', 'cash', 25], ['Road repairs: pay ₦40 per house and ₦115 per hotel.', 'repairs', 40, 115], ['Second prize in a pageant. Collect ₦10.', 'cash', 10], ['You inherit ₦100.', 'cash', 100],
+            ['Cooperative savings payout. Collect ₦200.', 'cash', 200], ['Land sale completed. Collect ₦250.', 'cash', 250], ['Asoebi for three weddings. Pay ₦120.', 'cash', -120], ['Community security levy. Pay ₦60.', 'cash', -60],
+            ['Year-end bonus. Collect ₦180.', 'cash', 180], ['You sponsor the street party. Pay each player ₦20.', 'each', -20], ['Visit Olumo Rock.', 'move', 21], ['Market day profit. Collect ₦75.', 'cash', 75]]
     };
     let decks = {};
     const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
@@ -11350,7 +11383,7 @@ openMindGames = function (tab) {
 
     function ask(title, text, options) {
         return new Promise(done => {
-            const card = $('.n-card');
+            const card = $('.n-pop:not(.n-view) .n-card');
             card.innerHTML = '<h2></h2><p></p>';
             card.querySelector('h2').textContent = title;
             const about = BOARD.find(x => x.price && title.endsWith(x.name));
@@ -11365,10 +11398,10 @@ openMindGames = function (tab) {
             options.forEach((label, i) => {
                 const b = document.createElement('button');
                 b.type = 'button'; b.textContent = label;
-                b.onclick = () => { $('.n-pop').hidden = true; done(i); };
+                b.onclick = () => { $('.n-pop:not(.n-view)').hidden = true; done(i); };
                 card.appendChild(b);
             });
-            $('.n-pop').hidden = false;
+            $('.n-pop:not(.n-view)').hidden = false;
             card.scrollTop = 0;
         });
     }
@@ -11422,22 +11455,55 @@ openMindGames = function (tab) {
         return lines.join('\n');
     }
 
+    const tint = sq => sq.type === 'P' ? GROUPS[sq.group] : sq.type === 'T' ? '#0f766e' : '#64748b';
+    // What a player owns, shown without disturbing the game
+    function holdings(p) {
+        const card = $('.n-view .n-card'), list = owned(p);
+        card.innerHTML = '<h2></h2><p></p>';
+        card.querySelector('h2').textContent = `${p.emoji} ${p.name}`;
+        card.querySelector('p').textContent = `Cash ${money(p.cash)} · Total worth ${money(worth(p))}\n${list.length ? list.length + ' owned' : 'No properties yet'}`;
+        list.forEach(sq => {
+            const row = document.createElement('div');
+            row.className = 'n-own';
+            row.style.borderLeftColor = tint(sq);
+            row.textContent = `${sq.name} · ${money(sq.price)}${houses(sq) === 5 ? ' 🏨' : ' 🏠'.repeat(houses(sq))}${own[sq.i].mortgaged ? ' (mortgaged)' : ''}`;
+            card.appendChild(row);
+        });
+        const close = document.createElement('button');
+        close.type = 'button'; close.textContent = 'Close';
+        close.onclick = () => { $('.n-view').hidden = true; };
+        card.appendChild(close);
+        $('.n-view').hidden = false;
+    }
+
     function draw() {
         const board = $('.n-board');
         board.innerHTML = BOARD.map(sq => {
             const i = sq.i, [row, col] = i <= 10 ? [11, 11 - i] : i <= 20 ? [21 - i, 1] : i <= 30 ? [1, i - 19] : [i - 29, 11];
             const o = own[i], h = houses(sq), here = folk.filter(p => !p.out && p.at === i).map(p => p.emoji).join('');
             const bar = sq.type === 'P' ? `<i style="background:${GROUPS[sq.group]}">${h === 5 ? '🏨' : '🏠'.repeat(h)}</i>` : '';
-            return `<button type="button" class="n-sq ${o?.mortgaged ? 'mort' : ''}" data-i="${i}" style="grid-area:${row}/${col}">${bar}<span>${sq.name}</span><em>${here}</em>${o ? `<u style="background:${o.owner.colour}"></u>` : ''}</button>`;
+            const cost = sq.price ? money(sq.price) : sq.name === 'Income Tax' ? 'Pay ₦200' : sq.name === 'Luxury Tax' ? 'Pay ₦100' : '';
+            return `<button type="button" class="n-sq ${o?.mortgaged ? 'mort' : ''} ${!over && me().at === i ? 'cur' : ''}" data-i="${i}" style="grid-area:${row}/${col}">${bar}<span>${sq.name}</span><small>${cost}</small><em>${here}</em>${o ? `<u style="background:${o.owner.colour}"></u>` : ''}</button>`;
         }).join('') + `<div class="n-mid"><b>NIGERIAN TYCOON</b><div class="n-dice">${FACES[dice[0] - 1]} ${FACES[dice[1] - 1]}</div><div>${me().emoji} ${me().name} is on ${BOARD[me().at].name}</div><div>Tap a square for details</div></div>`;
-        $('.n-list').innerHTML = '';
+        // Half the players sit on one side of the board, half on the other
+        const sides = [$('.n-a'), $('.n-b')];
+        sides.forEach(x => { x.innerHTML = ''; });
         folk.forEach((p, i) => {
-            const chip = document.createElement('span');
-            chip.className = i === turn && !over ? 'now' : '';
-            chip.style.boxShadow = `inset 6px 0 0 ${p.colour}`;
-            chip.textContent = `${p.emoji} ${p.name} · ${p.out ? 'bankrupt' : money(p.cash)}${p.jail ? ' 🔒' : ''}`;
-            $('.n-list').appendChild(chip);
+            const seat = document.createElement('button');
+            seat.type = 'button';
+            seat.className = 'n-seat' + (i === turn && !over ? ' now' : '') + (p.out ? ' out' : '');
+            seat.dataset.p = i;
+            seat.style.borderColor = p.colour;
+            seat.innerHTML = '<b></b><span></span><strong></strong><em></em>';
+            seat.querySelector('b').textContent = p.emoji;
+            seat.querySelector('span').textContent = p.name + (p.jail ? ' 🔒' : '');
+            seat.querySelector('strong').textContent = p.out ? 'bankrupt' : money(p.cash);
+            seat.querySelector('em').innerHTML = owned(p).map(sq => `<i style="background:${tint(sq)}"></i>`).join('');
+            sides[i < Math.ceil(folk.length / 2) ? 0 : 1].appendChild(seat);
         });
+        // Keep the player on turn in view when the board is enlarged
+        const here = board.querySelector(`[data-i="${me().at}"]`), wrap = $('.n-wrap');
+        if (here) wrap.scrollTo({ left: here.offsetLeft - wrap.clientWidth / 2, top: here.offsetTop - wrap.clientHeight / 2 });
         const go = $('[data-a="go"]');
         go.textContent = rolled && !again ? 'End turn' : 'Roll dice';
         root.querySelectorAll('[data-a]').forEach(b => { b.disabled = busy || over || (me().cpu && b.dataset.a !== 'end'); });
@@ -11634,6 +11700,7 @@ openMindGames = function (tab) {
         }
         if (p.out) return;
         for (let i = 0; i < 7; i++) { dice = dice.map(() => 1 + Math.floor(Math.random() * 6)); draw(); await sleep(70); }
+        await dice3d(dice);
         if (game !== run) return;
         const double = dice[0] === dice[1], total = dice[0] + dice[1];
         rolled = true; again = false;
@@ -11724,7 +11791,7 @@ openMindGames = function (tab) {
         const levels = Object.keys(STYLE);
         if (bots) setupField(card, 'Difficulty', level, levels, k => { level = levels[k]; setup(); });
         const ok = chosen.length >= 1 && chosen.length + bots >= 2;
-        $('.n-note').textContent = ok ? 'Everyone starts with ₦1,500.' : 'Pick at least one player, and two in total.';
+        $('.n-note').textContent = ok ? 'Everyone starts with ₦2,000.' : 'Pick at least one player, and two in total.';
         $('.n-start').disabled = !ok;
     }
 
@@ -11738,15 +11805,17 @@ openMindGames = function (tab) {
     $('.n-close').onclick = () => root.classList.remove('open');
     $('.n-start').onclick = () => {
         const colours = ['#7c3aed', '#0ea5e9', '#f59e0b', '#10b981', '#ec4899', '#f97316', '#1e3a8a', '#64748b'];
-        folk = chosen.map((n, i) => ({ name: n, emoji: players.find(p => p.name === n)?.emoji || '😀', colour: colours[i], cash: 1500, at: 0, jail: 0, free: [], out: false }));
+        folk = chosen.map((n, i) => ({ name: n, emoji: players.find(p => p.name === n)?.emoji || '😀', colour: colours[i], cash: 2000, at: 0, jail: 0, free: [], out: false }));
         const bot = cpuPlayer(level);
-        for (let k = 0; k < bots; k++) folk.push({ name: bot.name + (bots > 1 ? ' ' + (k + 1) : ''), emoji: bot.emoji, colour: colours[folk.length], cash: 1500, at: 0, jail: 0, free: [], out: false, cpu: true });
+        for (let k = 0; k < bots; k++) folk.push({ name: bot.name + (bots > 1 ? ' ' + (k + 1) : ''), emoji: bot.emoji, colour: colours[folk.length], cash: 2000, at: 0, jail: 0, free: [], out: false, cpu: true });
         own = {}; turn = 0;
         decks = {};
         Object.entries(DECKS).forEach(([name, list]) => { decks[name] = [...list].sort(() => Math.random() - .5); }); rolled = false; again = false; doubles = 0; busy = false; over = false; run++;
-        $('.n-setup').hidden = true; $('.n-play').hidden = false; $('.n-pop').hidden = true;
+        $('.n-setup').hidden = true; $('.n-play').hidden = false; $('.n-pop:not(.n-view)').hidden = true; $('.n-view').hidden = true;
         draw(); openingRoll();
     };
+    $('.n-zoom').onclick = e => { const fit = $('.n-wrap').classList.toggle('fit'); e.target.textContent = fit ? '🔍 Enlarge board' : '🔍 Fit board'; };
+    $('.n-play').addEventListener('click', e => { const seat = e.target.closest('.n-seat'); if (seat) holdings(folk[seat.dataset.p]); });
     root.querySelectorAll('[data-a]').forEach(b => { b.onclick = () => act(b.dataset.a); });
     $('.n-board').onclick = e => { const el = e.target.closest('.n-sq'); if (el && !busy) { const sq = BOARD[el.dataset.i]; ask(sq.name, info(sq) || 'No property here.', ['Close']); } };
 })();
@@ -11762,6 +11831,34 @@ openMindGames = function (tab) {
  .game-grid .game-card .play-badge { min-height:40px !important; padding:0 16px !important; font-size:14px !important; margin-top:auto !important; }
  .mind-grid { margin-top:12px !important; }
 }
+</style>
+<script>
+// Tumbling 3D dice for tablets and computers
+function dice3d(values) {
+    if (!matchMedia('(min-width:600px)').matches) return Promise.resolve();
+    const PIPS = { 1:[5], 2:[1,9], 3:[1,5,9], 4:[1,3,7,9], 5:[1,3,5,7,9], 6:[1,3,4,6,7,9] };
+    const SIDES = ['rotateY(0deg)', 'rotateY(90deg)', 'rotateX(90deg)', 'rotateX(-90deg)', 'rotateY(-90deg)', 'rotateY(180deg)'];
+    const SHOW = [[0,0], [0,-90], [-90,0], [90,0], [0,90], [0,180]];
+    const stage = document.createElement('div');
+    stage.className = 'd3-stage';
+    stage.innerHTML = values.map(() => `<div class="d3-drop"><div class="d3-die">${SIDES.map((turn, f) => `<div class="d3-face" style="transform:${turn} translateZ(70px)">${[1,2,3,4,5,6,7,8,9].map(n => `<i class="${PIPS[f + 1].includes(n) ? 'on' : ''}"></i>`).join('')}</div>`).join('')}</div></div>`).join('');
+    document.body.appendChild(stage);
+    stage.querySelectorAll('.d3-die').forEach((die, k) => {
+        const [x, y] = SHOW[values[k] - 1];
+        die.animate([{ transform: `rotateX(${x - 900 - k * 180}deg) rotateY(${y - 720}deg) rotateZ(300deg)` }, { transform: `rotateX(${x}deg) rotateY(${y}deg) rotateZ(0deg)` }], { duration: 1300, easing: 'cubic-bezier(.2,.7,.25,1)', fill: 'forwards' });
+        die.parentElement.animate([{ transform: `translate(${k ? 40 : -40}vw,-45vh)` }, { transform: 'translate(0,0)', offset: .45 }, { transform: 'translate(0,-90px)', offset: .65 }, { transform: 'translate(0,0)', offset: .8 }, { transform: 'translate(0,-25px)', offset: .9 }, { transform: 'none' }], { duration: 1300, easing: 'ease-in-out' });
+    });
+    playSound('timer');
+    setTimeout(() => playSound('point'), 1100);
+    return new Promise(done => setTimeout(() => { stage.remove(); done(); }, 1900));
+}
+</script>
+<style>
+.d3-stage { position:fixed; inset:0; z-index:90000; display:flex; align-items:center; justify-content:center; gap:90px; background:#0f172a73; perspective:900px; overflow:hidden; }
+.d3-drop { width:140px; height:140px; transform-style:preserve-3d; }
+.d3-die { position:relative; width:140px; height:140px; transform-style:preserve-3d; }
+.d3-face { position:absolute; inset:0; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr); padding:14px; box-sizing:border-box; background:linear-gradient(145deg,#fff,#e0e7ff); border:3px solid #c7d2fe; border-radius:22px; backface-visibility:hidden; }
+.d3-face i.on { width:24px; height:24px; place-self:center; border-radius:50%; background:#3730a3; box-shadow:inset 0 3px 4px #0006; }
 </style>
 </body>
 </html>
