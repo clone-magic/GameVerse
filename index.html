@@ -2746,7 +2746,7 @@ body[data-spin="team"] #spinSetupBox, body[data-spin="team"] #spinMainBox { --ga
             <div class="page" id="gamesPage">
                 <div class="games-page-header">🎮 ALL GAMES</div>
                 <div class="game-grid" id="gameGrid"></div>
-                <div class="game-grid mind-grid"><button type="button" class="game-card mind-tile" style="background:#0f766e" onclick="openSnakes()"><span class="emoji">🐍</span><span class="title">SNAKES &amp; LADDERS</span><span class="desc">Party race for up to 8</span><span class="play-badge">▶ PLAY</span></button><button type="button" class="game-card mind-tile" style="background:#5b21b6" onclick="openChess()"><span class="emoji">🏰</span><span class="title">ROYAL CLASH</span><span class="desc">Chess</span><span class="play-badge">▶ PLAY</span></button><button type="button" class="game-card mind-tile" style="background:#7c2d92" onclick="openWordClash()"><span class="emoji">📝</span><span class="title">WORD CLASH</span><span class="desc">Build words on the board</span><span class="play-badge">▶ PLAY</span></button><button type="button" class="game-card mind-tile" style="background:#0369a1" onclick="openDuel('ttt')"><span class="emoji">❎</span><span class="title">TIC-TAC-TOE</span><span class="play-badge">▶ PLAY</span></button><button type="button" class="game-card mind-tile" style="background:#0f766e" onclick="openDuel('four')"><span class="emoji quad-wrap"><span class="quad">🟡🟢<br>🟣🟠</span></span><span class="title">FOUR IN A ROW</span><span class="play-badge">▶ PLAY</span></button><button type="button" class="game-card mind-tile" style="background:#8a5a00" onclick="openMindGames('brain')"><span class="emoji">🧠</span><span class="title">KAHOOT</span><span class="desc">Quick-fire quiz</span><span class="play-badge">▶ PLAY</span></button><button type="button" class="game-card mind-tile" style="background:#3b5bdb" onclick="openMindGames('describe')"><span class="emoji">💬</span><span class="title">DESCRIBE & GUESS</span><span class="desc">Describe it, they guess it</span><span class="play-badge">▶ PLAY</span></button></div>
+                <div class="game-grid mind-grid"><button type="button" class="game-card mind-tile" style="background:#166534" onclick="openTycoon()"><span class="emoji">🏙️</span><span class="title">NIGERIAN TYCOON</span><span class="desc">Buy the nation, 2 to 8 players</span><span class="play-badge">▶ PLAY</span></button><button type="button" class="game-card mind-tile" style="background:#1e40af" onclick="openLudo()"><span class="emoji">🏠</span><span class="title">LUDO</span><span class="desc">2 to 4 players, two dice</span><span class="play-badge">▶ PLAY</span></button><button type="button" class="game-card mind-tile" style="background:#0f766e" onclick="openSnakes()"><span class="emoji">🐍</span><span class="title">SNAKES &amp; LADDERS</span><span class="desc">Party race for up to 8</span><span class="play-badge">▶ PLAY</span></button><button type="button" class="game-card mind-tile" style="background:#5b21b6" onclick="openChess()"><span class="emoji">🏰</span><span class="title">ROYAL CLASH</span><span class="desc">Chess</span><span class="play-badge">▶ PLAY</span></button><button type="button" class="game-card mind-tile" style="background:#7c2d92" onclick="openWordClash()"><span class="emoji">📝</span><span class="title">WORD CLASH</span><span class="desc">Build words on the board</span><span class="play-badge">▶ PLAY</span></button><button type="button" class="game-card mind-tile" style="background:#0369a1" onclick="openDuel('ttt')"><span class="emoji">❎</span><span class="title">TIC-TAC-TOE</span><span class="play-badge">▶ PLAY</span></button><button type="button" class="game-card mind-tile" style="background:#0f766e" onclick="openDuel('four')"><span class="emoji quad-wrap"><span class="quad">🟡🟢<br>🟣🟠</span></span><span class="title">FOUR IN A ROW</span><span class="play-badge">▶ PLAY</span></button><button type="button" class="game-card mind-tile" style="background:#8a5a00" onclick="openMindGames('brain')"><span class="emoji">🧠</span><span class="title">KAHOOT</span><span class="desc">Quick-fire quiz</span><span class="play-badge">▶ PLAY</span></button><button type="button" class="game-card mind-tile" style="background:#3b5bdb" onclick="openMindGames('describe')"><span class="emoji">💬</span><span class="title">DESCRIBE & GUESS</span><span class="desc">Describe it, they guess it</span><span class="play-badge">▶ PLAY</span></button></div>
             </div>
 
             <div class="page" id="themesPage">
@@ -6915,7 +6915,7 @@ body[data-spin="team"] #spinSetupBox, body[data-spin="team"] #spinMainBox { --ga
         let walkthroughStep = 0;
         const walkthroughSteps = [
             { icon: '🎮', title: 'Welcome to ARCADE PARTY', subtitle: 'Games for parties and teams',
-              content: `<ul class="wt-step-list"><li><span class="li-icon">🎉</span> Eleven games on the Games tab, plus Spin the Bottle.</li><li><span class="li-icon">📺</span> Play on one phone, tablet or screen.</li></ul>`,
+              content: `<ul class="wt-step-list"><li><span class="li-icon">🎉</span> Thirteen games on the Games tab, plus Spin the Bottle.</li><li><span class="li-icon">📺</span> Play on one phone, tablet or screen.</li></ul>`,
               primaryText: 'NEXT →', primaryAction: 'walkthroughNext' },
             { icon: '👥', title: 'Players', subtitle: 'Add everyone first',
               content: `<ul class="wt-step-list"><li><span class="li-icon">➕</span> Type a name on Home and tap Add.</li><li><span class="li-icon">😀</span> Tap an emoji to change it.</li><li><span class="li-icon">🎯</span> Select Turn picks who goes next.</li><li><span class="li-icon">🤝</span> Team Mode splits players into teams A, B, C.</li></ul>`,
@@ -8001,6 +8001,7 @@ window.WCDict = (function () {
         const others = seats.filter(x => x !== seat && x.rack.length);
         if (!others.length || !seat.rack.length) return say('There is nothing to take.');
         const show = l => l === '?' ? 'Blank' : l.toUpperCase();
+        setTimeout(pauseClock);
         openPicker('Steal a tile from…', others.map(x => `${x.emoji} ${x.name}`), t => {
             if (!still()) return;
             const target = others[t];
@@ -8141,7 +8142,7 @@ window.WCDict = (function () {
         twists.forEach(key => {
             const b = document.createElement('button');
             b.type = 'button'; b.className = 'w-badge'; b.textContent = TWISTS[key][0] + ' ⓘ';
-            b.onclick = () => { openPicker(TWISTS[key][1], [], () => {}); document.querySelector('#picker .picker-cancel').textContent = 'Got it'; };
+            b.onclick = () => { openPicker(TWISTS[key][1], [], () => {}); document.querySelector('#picker .picker-cancel').textContent = 'Got it'; pauseClock(); };
             rules.appendChild(b);
         });
         $('.w-scores').innerHTML = '';
@@ -8166,8 +8167,9 @@ window.WCDict = (function () {
         $('.w-clock').textContent = left;
         draw();
         say(message || `${me().name}’s turn. ${bag.length} tiles left.`);
-        const ends = Date.now() + seconds * 1000;
+        ends = Date.now() + seconds * 1000; pausedAt = 0;
         timer = setInterval(() => {
+            if (pausedAt) return;
             left = Math.max(0, Math.ceil((ends - Date.now()) / 1000));
             $('.w-clock').textContent = left;
             if (left === 0) { playSound('error'); next(true, `⏰ Time up for ${me().name}.`); }
@@ -8178,7 +8180,20 @@ window.WCDict = (function () {
             timer2 = setTimeout(computerTurn, Math.min(thinkingTime(), (seconds - 3) * 1000));
         }
     }
-    let timer2;
+    let timer2, ends = 0, pausedAt = 0;
+
+    // The clock stops while a twist is open and carries on when it closes
+    function pauseClock() {
+        if (!live || pausedAt) return;
+        pausedAt = Date.now();
+        $('.w-clock').textContent = '⏸️ ' + left;
+    }
+    new MutationObserver(() => {
+        if (!pausedAt || document.getElementById('picker')) return;
+        ends += Date.now() - pausedAt;
+        pausedAt = 0;
+        $('.w-clock').textContent = left;
+    }).observe(document.body, { childList: true });
 
     function next(passed, note) {
         clearInterval(timer);
@@ -8219,7 +8234,7 @@ window.WCDict = (function () {
     }
 
     function computerTurn() {
-        if (!live) return;
+        if (!live) return; if (pausedAt) { timer2 = setTimeout(computerTurn, 500); return; }
         const moves = computerMoves(me().rack).sort((a, b) => a.score - b.score);
         if (!moves.length) return swap();
         const share = { Easy: 0.2, Medium: 0.55, Hard: 0.85, Extreme: 1 }[level];
@@ -10450,7 +10465,7 @@ function chooseParty() {
 }
 </script>
 <style>
-.mind-grid .game-card .play-badge { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 24px; margin-top:6px; border-radius:999px; border:2px solid #ffffff80; font-size:15px !important; font-weight:800; }
+.game-grid .game-card span.play-badge { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 24px; margin-top:6px; border-radius:999px; border:2px solid #ffffff80; font-size:15px !important; font-weight:800; }
 .sx-row { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
 .sx-card { width:min(100%,460px); background:#ffffff1f; border-radius:24px; padding:4px 16px; box-sizing:border-box; }
 .sx-field { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid #ffffff33; font-weight:800; text-align:left; color:#fff; }
@@ -10938,5 +10953,815 @@ openMindGames = function (tab) {
     $('.l-dice').onclick = takeTurn;
 })();
 </script>
+<div id="lu" role="dialog" aria-modal="true" aria-label="Ludo">
+<style>
+#lu { display:none; position:fixed; inset:0; z-index:2500; overflow-y:auto; padding:56px 8px 20px; box-sizing:border-box; flex-direction:column; align-items:center; justify-content:safe center; gap:12px; text-align:center; color:#fff; background:linear-gradient(160deg,#1e40af,#5b21b6); }
+#lu.open { display:flex; }
+#lu [hidden] { display:none !important; }
+#lu button { font-family:inherit; cursor:pointer; }
+#lu h2, #lu p { margin:0; font-weight:900; }
+#lu .u-close { position:fixed; top:8px; right:8px; width:48px; border:0; background:transparent; color:#fff; font-size:1.3rem !important; z-index:3; }
+#lu .u-setup, #lu .u-play { display:flex; flex-direction:column; align-items:center; gap:12px; width:100%; }
+#lu .sx-chip, #lu .u-main { min-height:48px; padding:0 18px; border:2px solid #ffffff99; background:#ffffff1f; color:#fff; }
+#lu .u-main { background:#fff; color:#1e3a8a; border-color:#ffe566; }
+#lu button:disabled { opacity:.45; }
+#lu .u-board { position:relative; width:min(96vw,60vh,640px); aspect-ratio:1; flex-shrink:0; background:#fff; border-radius:14px; container-type:inline-size; box-shadow:0 14px 34px #0005; overflow:hidden; }
+#lu .u-board i, #lu .u-board .u-token { position:absolute; width:6.667%; height:6.667%; box-sizing:border-box; }
+#lu .u-board i { border:1px solid #c7d2fe; font-style:normal; font-size:4cqw; line-height:6.4cqw; color:#64748b; }
+#lu .u-board i.yard { width:40%; height:40%; border:0; }
+#lu .u-board i.yard::after { content:''; position:absolute; inset:14%; border-radius:18px; background:#fff; }
+#lu .u-token { padding:0; min-width:0; min-height:0; border:.6cqw solid #fff !important; border-radius:50% !important; box-shadow:0 3px 5px #0007; transition:left .14s, top .14s; z-index:2; font-size:3.4cqw !important; line-height:1; transform:none !important; }
+#lu .u-token.can { animation:upulse .6s infinite alternate; z-index:4; }
+#lu .u-token.fly { transition:left .7s cubic-bezier(.3,-.4,.6,1.4), top .7s cubic-bezier(.3,-.4,.6,1.4), rotate .7s; rotate:720deg; z-index:5; }
+@keyframes upulse { to { box-shadow:0 0 0 1.2cqw #ffe566; scale:1.18; } }
+#lu .u-dice { display:flex; gap:14px; justify-content:center; }
+#lu .u-die { width:76px; height:76px; padding:0; border:4px solid transparent; border-radius:18px !important; background:#fff; color:#1e3a8a; font-size:3.6rem !important; line-height:1; }
+#lu .u-die.sel { border-color:#ffe566; transform:translateY(-6px) !important; }
+#lu .u-die.used { opacity:.3; }
+#lu .u-die.roll { animation:uroll .2s linear infinite; }
+@keyframes uroll { to { rotate:360deg; } }
+#lu .u-list { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }
+#lu .u-list span { padding:4px 12px; border-radius:999px; border:3px solid transparent; font-weight:900; font-size:14px; background:#ffffff26; }
+#lu .u-list span.now { border-color:#ffe566; }
+#lu .u-list b { display:inline-block; width:12px; height:12px; margin-right:6px; border-radius:50%; border:2px solid #fff; }
+@media (min-width:1000px) { #lu .u-play { display:grid; grid-template-columns:auto 340px; column-gap:24px; justify-content:center; align-content:center; } #lu .u-board { grid-column:1; grid-row:1 / 6; width:min(86vh,720px); } #lu .u-play > :not(.u-board) { grid-column:2; } }
+</style>
+<button type="button" class="u-close" aria-label="Close">✕</button>
+<div class="u-setup">
+<h2>🏠 Ludo</h2>
+<div class="sx-card"></div>
+<p class="u-note"></p>
+<button type="button" class="u-main u-start">Start game</button>
+</div>
+<div class="u-play" hidden>
+<div class="u-board"></div>
+<div class="u-list"></div>
+<p class="u-status" aria-live="polite"></p>
+<div class="u-dice"><button type="button" class="u-die"></button><button type="button" class="u-die"></button></div>
+<div><button type="button" class="u-main u-roll">Roll dice</button> <button type="button" class="sx-chip u-new">⚙️ New game</button></div>
+</div>
+</div>
+<script>
+(function () {
+    const root = document.getElementById('lu');
+    const $ = s => root.querySelector(s);
+    const HEX = { Red:'#dc2626', Green:'#15803d', Yellow:'#eab308', Blue:'#2563eb' };
+    const TRACK = '1,6 2,6 3,6 4,6 5,6 6,5 6,4 6,3 6,2 6,1 6,0 7,0 8,0 8,1 8,2 8,3 8,4 8,5 9,6 10,6 11,6 12,6 13,6 14,6 14,7 14,8 13,8 12,8 11,8 10,8 9,8 8,9 8,10 8,11 8,12 8,13 8,14 7,14 6,14 6,13 6,12 6,11 6,10 6,9 5,8 4,8 3,8 2,8 1,8 0,8 0,7 0,6'.split(' ').map(x => x.split(',').map(Number));
+    const START = [0, 13, 26, 39];
+    const SAFE = new Set(START.flatMap(s => [s, s + 8]));
+    const HOMEWAY = [n => [1 + n, 7], n => [7, 1 + n], n => [13 - n, 7], n => [7, 13 - n]];
+    const YARD = [[0, 0], [9, 0], [9, 9], [0, 9]];
+    const FINISH = [[6, 7], [7, 6], [8, 7], [7, 8]];
+    const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+    let mode = 'friends', level = 'Medium', count = 2, names = [], colours = ['Red', 'Green', 'Yellow', 'Blue'], seats = [], turn = 0, dice = [], picked = -1, busy = false, run = 0;
+
+    const sleep = ms => new Promise(done => setTimeout(done, ms));
+    const say = t => { $('.u-status').textContent = t; };
+    const cellOf = (seat, p) => (START[seat.corner] + p) % 52;
+
+    // Where a token sits on the 15 x 15 board
+    function position(seat, k) {
+        const p = seat.tokens[k];
+        if (p < 0) { const [x, y] = YARD[seat.corner]; return [x + 1.5 + (k % 2) * 2, y + 1.5 + Math.floor(k / 2) * 2]; }
+        if (p <= 50) return TRACK[cellOf(seat, p)];
+        if (p <= 55) return HOMEWAY[seat.corner](p - 51);
+        const [x, y] = FINISH[seat.corner];
+        return [x + (k % 2) * .35 - .18, y + Math.floor(k / 2) * .35 - .18];
+    }
+
+    // Each colour set has an owner; with two players, each owns two sets
+    const mine = () => seats.filter(x => x.owner === turn);
+    function canMove(seat, k, die) {
+        const p = seat.tokens[k];
+        if (p === 56) return false;
+        if (p < 0) return die === 6;
+        return p + die <= 56;
+    }
+    const movable = d => mine().flatMap(seat => [0, 1, 2, 3].filter(k => canMove(seat, k, dice[d].value)));
+    const openDice = () => [0, 1].filter(d => dice[d] && !dice[d].used && movable(d).length);
+
+    function paint() {
+        seats.forEach((seat, s) => seat.tokens.forEach((p, k) => {
+            const el = seat.els[k], [x, y] = position(seat, k);
+            // Tokens sharing a square are nudged so each can be seen
+            const same = p < 0 || p === 56 ? 0 : seats.flatMap(o => o.tokens.map((q, j) => ({ o, j, q }))).filter(t => t.q >= 0 && t.q < 56 && String(position(t.o, t.j)) === String([x, y])).findIndex(t => t.o === seat && t.j === k);
+            el.style.left = (x * 100 / 15) + same * 1.4 + '%';
+            el.style.top = (y * 100 / 15) - same * 1.1 + '%';
+            el.classList.toggle('can', seat.owner === turn && !busy && picked >= 0 && canMove(seat, k, dice[picked].value));
+        }));
+        root.querySelectorAll('.u-die').forEach((b, d) => {
+            b.textContent = dice[d] ? FACES[dice[d].value - 1] : '⚀';
+            b.classList.toggle('used', !!dice[d]?.used);
+            b.classList.toggle('sel', d === picked);
+        });
+        $('.u-list').innerHTML = '';
+        [...new Set(seats.map(x => x.owner))].forEach(o => {
+            const sets = seats.filter(x => x.owner === o), chip = document.createElement('span');
+            chip.className = o === turn ? 'now' : '';
+            sets.forEach(x => { const dot = document.createElement('b'); dot.style.background = HEX[x.colour]; chip.appendChild(dot); });
+            chip.append(`${sets[0].emoji} ${sets[0].name} · ${sets.flatMap(x => x.tokens).filter(p => p === 56).length}/${sets.length * 4} home`);
+            $('.u-list').appendChild(chip);
+        });
+    }
+
+    function drawBoard() {
+        const board = $('.u-board');
+        const at = (x, y, style = '', cls = '', text = '') => `<i class="${cls}" style="left:${x * 100 / 15}%;top:${y * 100 / 15}%;${style}">${text}</i>`;
+        const colourAt = corner => HEX[colours[corner]];
+        let html = YARD.map(([x, y], c) => at(x, y, `background:${colourAt(c)}`, 'yard')).join('');
+        TRACK.forEach(([x, y], i) => {
+            const c = START.indexOf(i);
+            html += at(x, y, c >= 0 ? `background:${colourAt(c)};color:#fff` : '', '', SAFE.has(i) ? '★' : '');
+        });
+        HOMEWAY.forEach((cell, c) => { for (let n = 0; n < 5; n++) html += at(...cell(n), `background:${colourAt(c)}`); });
+        html += `<i style="left:40%;top:40%;width:20%;height:20%;border:0;background:conic-gradient(from -45deg,${colourAt(1)} 0 90deg,${colourAt(2)} 0 180deg,${colourAt(3)} 0 270deg,${colourAt(0)} 0)"></i>`;
+        board.innerHTML = html;
+        seats.forEach(seat => {
+            seat.els = seat.tokens.map((_, k) => {
+                const el = document.createElement('button');
+                el.type = 'button'; el.className = 'u-token';
+                el.style.background = HEX[seat.colour];
+                el.setAttribute('aria-label', `${seat.name} token ${k + 1}`);
+                el.onclick = () => move(seat, k);
+                board.appendChild(el);
+                return el;
+            });
+        });
+    }
+
+    async function move(seat, k, auto) {
+        if (busy || (seat.cpu && !auto) || seat.owner !== turn || picked < 0 || !canMove(seat, k, dice[picked].value)) return;
+        busy = true;
+        const game = run, die = dice[picked];
+        die.used = true; picked = -1;
+        if (seat.tokens[k] < 0) { seat.tokens[k] = 0; paint(); playSound('success'); await sleep(250); }
+        else for (let n = 0; n < die.value && game === run; n++) { seat.tokens[k]++; paint(); playSound('timer'); await sleep(160); }
+        if (game !== run) return;
+        await capture(seat, k);
+        if (game !== run) return;
+        if (seat.tokens[k] === 56) { playSound('success'); say(`🏁 ${seat.name} brings a token home!`); await sleep(600); }
+        if (mine().every(x => x.tokens.every(p => p === 56))) return win(seat);
+        busy = false;
+        proceed();
+    }
+
+    // Landing on an opponent outside a safe square sends their token back to the yard
+    async function capture(seat, k) {
+        const p = seat.tokens[k];
+        if (p < 0 || p > 50 || SAFE.has(cellOf(seat, p))) return;
+        const hit = [];
+        seats.filter(o => o.owner !== seat.owner).forEach(o => o.tokens.forEach((q, j) => { if (q >= 0 && q <= 50 && cellOf(o, q) === cellOf(seat, p)) hit.push({ o, j }); }));
+        if (!hit.length) return;
+        playSound('error');
+        say(`💥 ${seat.name} captures ${hit.map(h => h.o.name).join(' and ')}!`);
+        hit.forEach(({ o, j }) => { o.tokens[j] = -1; o.els[j].classList.add('fly'); });
+        paint();
+        await sleep(800);
+        hit.forEach(({ o, j }) => o.els[j].classList.remove('fly'));
+    }
+
+    // Picks the next usable die, or hands the turn on
+    function proceed() {
+        const open = openDice();
+        if (open.length) {
+            picked = open.includes(picked) ? picked : open[0];
+            paint();
+            if (mine()[0].cpu) return computerMove();
+            say(`${mine()[0].name}: pick a die, then tap a glowing token.`);
+            return;
+        }
+        picked = -1;
+        const again = dice[0].value === 6 && dice[1].value === 6;
+        if (!again) turn = (turn + 1) % count;
+        $('.u-roll').disabled = false;
+        paint();
+        if (mine()[0].cpu) computerRoll();
+        say(again ? `🎉 Double six! ${mine()[0].name} rolls again.` : `${mine()[0].name}’s turn to roll.`);
+    }
+
+    // Higher levels weigh captures, safety and getting home
+    function rate(seat, k, die) {
+        const from = seat.tokens[k], to = from < 0 ? 0 : from + die;
+        const foes = seats.filter(o => o.owner !== seat.owner).flatMap(o => o.tokens.filter(q => q >= 0 && q <= 50).map(q => cellOf(o, q)));
+        const threatened = p => p >= 0 && p <= 50 && !SAFE.has(cellOf(seat, p)) && foes.some(f => { const gap = (cellOf(seat, p) - f + 52) % 52; return gap > 0 && gap <= 12; });
+        let score = to / 4;
+        if (to === 56) score += 60;
+        if (from < 0) score += 45;
+        if (to <= 50 && !SAFE.has(cellOf(seat, to)) && foes.includes(cellOf(seat, to))) score += 100;
+        if (from <= 50 && to > 50) score += 30;
+        if (level === 'Medium') return score >= 45 ? score : Math.random() * 20;
+        if (threatened(from) && !threatened(to)) score += 35;
+        if (threatened(to)) score -= 30;
+        if (to <= 50 && SAFE.has(cellOf(seat, to))) score += 20;
+        return score + (level === 'Hard' ? Math.random() * 25 : 0);
+    }
+
+    async function computerMove() {
+        const game = run;
+        busy = true; say(`${mine()[0].name} is playing…`);
+        await sleep(700);
+        if (game !== run) return;
+        busy = false;
+        const moves = openDice().flatMap(d => movable(d).length ? mine().flatMap(seat => [0, 1, 2, 3].filter(k => canMove(seat, k, dice[d].value)).map(k => ({ d, seat, k }))) : []);
+        moves.forEach(m => { m.score = level === 'Easy' ? Math.random() : rate(m.seat, m.k, dice[m.d].value); });
+        const best = moves.sort((a, b) => b.score - a.score)[0];
+        picked = best.d;
+        move(best.seat, best.k, true);
+    }
+
+    async function computerRoll() {
+        const game = run;
+        $('.u-roll').disabled = true;
+        await sleep(900);
+        if (game === run) roll();
+    }
+
+    async function roll() {
+        if (busy) return;
+        busy = true;
+        const game = run;
+        $('.u-roll').disabled = true;
+        const boxes = [...root.querySelectorAll('.u-die')];
+        boxes.forEach(b => { b.classList.add('roll'); b.classList.remove('used', 'sel'); });
+        for (let i = 0; i < 8; i++) { boxes.forEach(b => { b.textContent = FACES[Math.floor(Math.random() * 6)]; }); playSound('timer'); await sleep(80); }
+        boxes.forEach(b => b.classList.remove('roll'));
+        if (game !== run) return;
+        dice = [0, 1].map(() => ({ value: 1 + Math.floor(Math.random() * 6), used: false }));
+        busy = false;
+        picked = -1;
+        paint();
+        if (!openDice().length) { busy = true; say(`${mine()[0].name} rolled ${dice[0].value} and ${dice[1].value}: no move.`); await sleep(1100); if (game !== run) return; busy = false; }
+        proceed();
+    }
+
+    function win(seat) {
+        // Games against the computer do not change the leaderboard
+        const p = mode === 'friends' && players.find(x => x.name === seat.name);
+        if (p) {
+            p.points = (p.points || 0) + 1;
+            if (teamModeEnabled && teams[p.team]) teams[p.team].points = (teams[p.team].points || 0) + 1;
+            savePlayers(); renderAll();
+        }
+        paint();
+        say(`🏆 ${seat.name} wins!${p ? ' +1 point' : ''}`);
+        createConfetti(60); playSound('levelup');
+    }
+
+    function setup() {
+        const card = $('.u-setup .sx-card');
+        card.innerHTML = '';
+        const row = (title, value, options, apply) => setupField(card, title, value, options, i => { apply(i); setup(); });
+        const all = players.map(p => p.name);
+        names = [0, 1, 2, 3].map(i => all.includes(names[i]) ? names[i] : all[i] || '');
+        row('Mode', mode === 'cpu' ? 'Computer' : 'Friends', ['Friends', 'Computer'], i => { mode = i ? 'cpu' : 'friends'; });
+        if (mode === 'cpu') row('Difficulty', level, ['Easy', 'Medium', 'Hard', 'Extreme'], i => { level = ['Easy', 'Medium', 'Hard', 'Extreme'][i]; });
+        row('Players', String(count), ['2', '3', '4'], i => { count = i + 2; });
+        const humans = mode === 'cpu' ? 1 : count;
+        for (let i = 0; i < humans; i++) {
+            const free = all.filter(n => !names.slice(0, count).includes(n) || n === names[i]);
+            row(`Player ${i + 1}`, names[i] || 'Choose', free, k => { names[i] = free[k]; });
+        }
+        const chosen = names.slice(0, mode === 'cpu' ? 1 : count);
+        const ok = chosen.every(Boolean) && new Set(chosen).size === chosen.length;
+        $('.u-note').textContent = ok ? count === 2 ? 'Each player controls two colours.' : 'Each player controls one colour.' : 'Add players on the Home page first.';
+        $('.u-start').disabled = !ok;
+    }
+
+    function showSetup() { run++; $('.u-setup').hidden = false; $('.u-play').hidden = true; setup(); }
+    window.openLudo = function () { root.classList.add('open'); showSetup(); };
+    $('.u-close').onclick = () => { run++; root.classList.remove('open'); };
+    $('.u-new').onclick = showSetup;
+    $('.u-roll').onclick = roll;
+    root.querySelectorAll('.u-die').forEach((b, d) => { b.onclick = () => { if (!busy && openDice().includes(d)) { picked = d; paint(); } }; });
+    $('.u-start').onclick = () => {
+        // Two players take opposite corners each: Red and Yellow against Green and Blue
+        const corners = count === 2 ? [0, 2, 1, 3] : [0, 1, 2, 3].slice(0, count);
+        seats = corners.map((corner, i) => {
+            const owner = count === 2 ? Math.floor(i / 2) : i;
+            const cpu = mode === 'cpu' && owner > 0, bot = cpuPlayer(level);
+            const name = cpu ? bot.name + (owner > 1 ? ' ' + owner : '') : names[owner];
+            return { corner, owner, cpu, name, colour: colours[corner], emoji: cpu ? bot.emoji : players.find(p => p.name === name)?.emoji || '😀', tokens: [-1, -1, -1, -1] };
+        });
+        run++; turn = 0; dice = []; picked = -1; busy = false;
+        $('.u-setup').hidden = true; $('.u-play').hidden = false; $('.u-roll').disabled = false;
+        drawBoard(); paint();
+        say(`${names[0]} starts. Roll the dice.`);
+    };
+})();
+
+// Games page: a dropdown filters by game type
+(function () {
+    const withComputer = ['TYCOON', 'LUDO', 'SNAKES', 'ROYAL CLASH', 'WORD CLASH', 'TIC-TAC-TOE', 'FOUR IN A ROW'];
+    const grid = document.getElementById('gameGrid');
+    if (!grid) return;
+    const names = ['All games', '🤖 Computer or friends', '👥 Players only'];
+    let chosen = 0;
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'cat-pick';
+    const apply = () => {
+        button.textContent = names[chosen] + ' ▾';
+        grid.parentElement.querySelectorAll('.game-grid > *').forEach(card => {
+            const computer = withComputer.some(n => card.textContent.toUpperCase().includes(n));
+            card.style.display = chosen === 0 || (chosen === 1) === computer ? '' : 'none';
+        });
+    };
+    // The app rebuilds its own tiles, so filter again whenever it does
+    new MutationObserver(() => apply()).observe(grid, { childList: true });
+    button.onclick = () => openPicker('Show which games?', names, i => { chosen = i; apply(); });
+    grid.before(button);
+    apply();
+})();
+</script>
+<style>.cat-pick { display:block; margin:0 auto 16px; padding:0 22px; min-height:48px; border:2px solid var(--theme-border-color); background:var(--theme-bg-card); color:var(--theme-text-primary); cursor:pointer; }</style>
+<div id="nt" role="dialog" aria-modal="true" aria-label="Nigerian Tycoon">
+<style>
+#nt { display:none; position:fixed; inset:0; z-index:2500; overflow-y:auto; padding:56px 4px 20px; box-sizing:border-box; flex-direction:column; align-items:center; justify-content:safe center; gap:10px; text-align:center; color:#fff; background:linear-gradient(160deg,#166534,#115e59); }
+#nt.open { display:flex; } #nt [hidden] { display:none !important; }
+#nt button { font-family:inherit; cursor:pointer; } #nt h2, #nt p { margin:0; font-weight:900; }
+#nt .n-close { position:fixed; top:8px; right:8px; width:48px; border:0; background:transparent; color:#fff; font-size:1.3rem !important; z-index:3; }
+#nt .n-setup, #nt .n-play { display:flex; flex-direction:column; align-items:center; gap:10px; width:100%; }
+#nt .sx-chip, #nt .n-main { min-height:48px; padding:0 16px; border:2px solid #ffffff99; background:#ffffff1f; color:#fff; }
+#nt .n-main { background:#fff; color:#14532d; border-color:#ffe566; } #nt button:disabled { opacity:.45; }
+#nt .n-board { display:grid; grid-template-columns:1.5fr repeat(9,1fr) 1.5fr; grid-template-rows:1.5fr repeat(9,1fr) 1.5fr; width:min(99vw,66vh,760px); aspect-ratio:1; flex-shrink:0; gap:1px; background:#14532d; border:3px solid #fff; border-radius:8px; container-type:inline-size; box-sizing:border-box; }
+#nt .n-sq { position:relative; min-width:0; min-height:0; padding:0; border:0; border-radius:0 !important; overflow:hidden; background:#f0fdf4; color:#14532d; font-size:1.55cqw !important; font-weight:800; line-height:1.05; display:flex; flex-direction:column; align-items:center; justify-content:center; transform:none !important; }
+#nt .n-sq i { position:absolute; top:0; left:0; right:0; height:22%; font-style:normal; font-size:1.6cqw; }
+#nt .n-sq span { overflow-wrap:anywhere; padding:0 1px; }
+#nt .n-sq em { position:absolute; bottom:0; left:0; right:0; font-style:normal; font-size:2.6cqw; }
+#nt .n-sq u { position:absolute; bottom:0; left:0; right:0; height:9%; }
+#nt .n-sq.mort { opacity:.55; }
+#nt .n-mid { grid-area:2 / 2 / 11 / 11; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2cqw; background:#dcfce7; color:#14532d; padding:2cqw; font-weight:900; font-size:3.2cqw; }
+#nt .n-mid b { font-size:5.5cqw; } #nt .n-dice { font-size:13cqw; line-height:1; }
+#nt .n-list { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; } #nt .n-list span { padding:4px 10px; border-radius:999px; border:3px solid transparent; background:#ffffff26; font-weight:900; font-size:14px; } #nt .n-list span.now { border-color:#ffe566; }
+#nt .n-row { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+#nt .n-pop { position:fixed; inset:0; z-index:4; display:grid; place-items:center; padding:14px; background:#052e16e6; }
+#nt .n-card { width:min(100%,460px); max-height:86vh; overflow-y:auto; padding:18px; border-radius:22px; background:#fff; color:#14532d; display:flex; flex-direction:column; gap:8px; white-space:pre-line; }
+#nt .n-card button { flex:0 0 auto; min-height:48px; padding:8px 14px; border:2px solid #bbf7d0; background:#f0fdf4; color:#14532d; font-size:1rem !important; }
+#nt .n-band { min-height:56px; flex:0 0 auto; margin:-18px -18px 0; border-radius:22px 22px 0 0; display:grid; place-items:center; font-size:1.8rem; }
+@media (min-width:1000px) { #nt .n-play { display:grid; grid-template-columns:auto 340px; column-gap:24px; justify-content:center; align-content:center; } #nt .n-board { grid-column:1; grid-row:1 / 6; width:min(90vh,820px); } #nt .n-play > :not(.n-board):not(.n-pop) { grid-column:2; } }
+</style>
+<button type="button" class="n-close" aria-label="Close">✕</button>
+<div class="n-setup"><h2>🏙️ Nigerian Tycoon</h2><div class="sx-card"></div><p class="n-note"></p><button type="button" class="n-main n-start">Start game</button></div>
+<div class="n-play" hidden>
+<div class="n-board"></div>
+<div class="n-list"></div>
+<p class="n-status" aria-live="polite"></p>
+<div class="n-row"><button type="button" class="n-main" data-a="go">Roll dice</button><button type="button" class="sx-chip" data-a="manage">🏗️ Manage</button><button type="button" class="sx-chip" data-a="trade">🤝 Trade</button></div>
+<div class="n-row"><button type="button" class="sx-chip" data-a="end">🏁 Finish game</button></div>
+<div class="n-pop" hidden><div class="n-card"></div></div>
+</div>
+</div>
+<script>
+(function () {
+    const root = document.getElementById('nt');
+    const $ = s => root.querySelector(s);
+    const GROUPS = ['#92400e', '#7dd3fc', '#f472b6', '#fb923c', '#8b5cf6', '#facc15', '#16a34a', '#1d4ed8'];
+    const HOUSE = [50, 50, 100, 100, 150, 150, 200, 200];
+    // Properties: name|group|price|rent with 0 houses, 1 to 4 houses, hotel
+    const BOARD = ['GO', 'Surame Ruins|0|60|2 10 30 90 160 250', 'Community Fund', 'Sukur Kingdom|0|60|4 20 60 180 320 450', 'Income Tax', 'Murtala Muhammed Airport|T|200', 'Gidan Makama|1|100|6 30 90 270 400 550', 'Chance', 'Kofar Mata Dye Pits|1|100|6 30 90 270 400 550', 'Jos Museum|1|120|8 40 100 300 450 600',
+        'Jail', 'Gurara Falls|2|140|10 50 150 450 625 750', 'Kainji Dam|U|150', 'Esie Museum|2|140|10 50 150 450 625 750', 'Zuma Rock|2|160|12 60 180 500 700 900', 'Nnamdi Azikiwe Airport|T|200', 'Idanre Hills|3|180|14 70 200 550 750 950', 'Community Fund', 'Ikogosi Warm Springs|3|180|14 70 200 550 750 950', 'Erin-Ijesha Falls|3|200|16 80 220 600 800 1000',
+        'Free Parking', 'Olumo Rock|4|220|18 90 250 700 875 1050', 'Chance', 'Mapo Hall|4|220|18 90 250 700 875 1050', 'Osun Sacred Grove|4|240|20 100 300 750 925 1100', 'Mallam Aminu Kano Airport|T|200', 'Benin Moat|5|260|22 110 330 800 975 1150', 'Ogbunike Cave|5|260|22 110 330 800 975 1150', 'Tiga Dam|U|150', 'Badagry Heritage|5|280|24 120 360 850 1025 1200',
+        'Go To Jail', 'Obudu Resort|6|300|26 130 390 900 1100 1275', 'Yankari Reserve|6|300|26 130 390 900 1100 1275', 'Community Fund', 'Aso Rock|6|320|28 150 450 1000 1200 1400', 'Port Harcourt International Airport|T|200', 'Chance', 'National Theatre|7|350|35 175 500 1100 1300 1500', 'Luxury Tax', 'Lekki-Ikoyi Bridge|7|400|50 200 600 1400 1700 2000']
+        .map((row, i) => { const [name, g, price, rent] = row.split('|'); return { i, name, type: g === undefined ? 'other' : g === 'T' || g === 'U' ? g : 'P', group: +g, price: +price || 0, rent: rent ? rent.split(' ').map(Number) : null }; });
+    // Cards: [text, action, value, value]. Each deck has 16
+    const DECKS = {
+        'Chance': [['Advance to GO.', 'move', 0], ['Visit Mapo Hall.', 'move', 23], ['Visit Gurara Falls.', 'move', 11], ['Cross the Lekki-Ikoyi Bridge.', 'move', 39], ['Fly to Murtala Muhammed Airport.', 'move', 5],
+            ['Go to the nearest airport. If owned, pay double rent.', 'airport'], ['Go to the nearest airport. If owned, pay double rent.', 'airport'], ['Go to the nearest utility. If owned, roll and pay 10 times the dice.', 'utility'],
+            ['Your investment pays out. Collect ₦50.', 'cash', 50], ['Get out of jail free.', 'free'], ['Go back 3 spaces.', 'back', 3], ['Go straight to jail.', 'jail'],
+            ['General repairs: pay ₦25 per house and ₦100 per hotel.', 'repairs', 25, 100], ['Traffic fine. Pay ₦15.', 'cash', -15], ['You are elected chairman. Pay each player ₦50.', 'each', -50], ['Your building loan matures. Collect ₦150.', 'cash', 150]],
+        'Community Fund': [['Advance to GO.', 'move', 0], ['Bank error in your favour. Collect ₦200.', 'cash', 200], ['Doctor’s fee. Pay ₦50.', 'cash', -50], ['You sell some shares. Collect ₦50.', 'cash', 50],
+            ['Get out of jail free.', 'free'], ['Go straight to jail.', 'jail'], ['Holiday savings mature. Collect ₦100.', 'cash', 100], ['Tax refund. Collect ₦20.', 'cash', 20],
+            ['It’s your birthday: everyone gives you ₦10.', 'each', 10], ['Life insurance matures. Collect ₦100.', 'cash', 100], ['Hospital bill. Pay ₦100.', 'cash', -100], ['School fees. Pay ₦50.', 'cash', -50],
+            ['Consultancy fee. Collect ₦25.', 'cash', 25], ['Road repairs: pay ₦40 per house and ₦115 per hotel.', 'repairs', 40, 115], ['Second prize in a pageant. Collect ₦10.', 'cash', 10], ['You inherit ₦100.', 'cash', 100]]
+    };
+    let decks = {};
+    const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+    let bots = 0, level = 'Medium', chosen = [], folk = [], own = {}, turn = 0, rolled = false, doubles = 0, again = false, busy = false, over = false, run = 0, dice = [1, 1];
+
+    const sleep = ms => new Promise(done => setTimeout(done, ms));
+    const me = () => folk[turn];
+    const say = t => { $('.n-status').textContent = t; };
+    const money = n => '₦' + n.toLocaleString();
+    const owned = p => BOARD.filter(sq => own[sq.i]?.owner === p);
+    const group = g => BOARD.filter(sq => sq.type === 'P' && sq.group === g);
+    const wholeGroup = (p, g) => group(g).every(sq => own[sq.i]?.owner === p);
+    const houses = sq => own[sq.i]?.houses || 0;
+    const bank = () => BOARD.reduce((a, sq) => { const h = houses(sq); if (h === 5) a.hotels++; else a.houses += h; return a; }, { houses: 0, hotels: 0 });
+    const worth = p => p.cash + owned(p).reduce((a, sq) => a + (own[sq.i].mortgaged ? sq.price / 2 : sq.price) + houses(sq) * (HOUSE[sq.group] || 0), 0);
+
+    function ask(title, text, options) {
+        return new Promise(done => {
+            const card = $('.n-card');
+            card.innerHTML = '<h2></h2><p></p>';
+            card.querySelector('h2').textContent = title;
+            const about = BOARD.find(x => x.price && title.endsWith(x.name));
+            if (about) {
+                const band = document.createElement('div');
+                band.className = 'n-band';
+                band.style.background = about.type === 'P' ? GROUPS[about.group] : about.type === 'T' ? '#0f766e' : '#64748b';
+                band.textContent = about.type === 'T' ? '✈️' : about.type === 'U' ? '💡' : '';
+                card.prepend(band);
+            }
+            card.querySelector('p').textContent = text;
+            options.forEach((label, i) => {
+                const b = document.createElement('button');
+                b.type = 'button'; b.textContent = label;
+                b.onclick = () => { $('.n-pop').hidden = true; done(i); };
+                card.appendChild(b);
+            });
+            $('.n-pop').hidden = false;
+            card.scrollTop = 0;
+        });
+    }
+
+    // Computer players: how much cash they keep back, and how much they will overpay
+    const STYLE = { Easy: { keep: 450, bid: .6 }, Medium: { keep: 250, bid: .9 }, Hard: { keep: 150, bid: 1.05 }, Extreme: { keep: 80, bid: 1.25 } };
+    const completes = (p, sq) => sq.type === 'P' && group(sq.group).every(x => x === sq || own[x.i]?.owner === p);
+    async function tell(p, title, text, button) {
+        if (!p.cpu) return ask(title, text, [button]);
+        say(`${title}: ${text}`);
+        await sleep(1300);
+    }
+    function raise(p, amount) {
+        while (p.cash < amount) {
+            const built = owned(p).filter(x => houses(x)).sort((a, b) => houses(b) - houses(a))[0];
+            const free = owned(p).filter(x => !own[x.i].mortgaged && !(x.type === 'P' && group(x.group).some(y => houses(y))))
+                .sort((a, b) => completes(p, a) - completes(p, b) || a.price - b.price)[0];
+            if (free) { own[free.i].mortgaged = true; p.cash += free.price / 2; }
+            else if (built) { own[built.i].houses--; p.cash += HOUSE[built.group] / 2; }
+            else return;
+        }
+    }
+    // Before rolling: lift mortgages, then build evenly on complete sets
+    function improve(p) {
+        const keep = STYLE[level].keep;
+        owned(p).filter(x => own[x.i].mortgaged).forEach(x => { const cost = Math.round(x.price * .55); if (p.cash - cost > keep + 200) { own[x.i].mortgaged = false; p.cash -= cost; } });
+        if (level === 'Easy' && Math.random() < .7) return;
+        for (;;) {
+            const b = bank();
+            const next = owned(p).filter(x => {
+                if (x.type !== 'P' || !wholeGroup(p, x.group)) return false;
+                const set = group(x.group), h = houses(x);
+                return h < 5 && h === Math.min(...set.map(houses)) && !set.some(y => own[y.i].mortgaged) && p.cash - HOUSE[x.group] >= keep && (h === 4 ? b.hotels < 12 : b.houses < 32);
+            })[0];
+            if (!next) return;
+            own[next.i].houses++;
+            p.cash -= HOUSE[next.group];
+        }
+    }
+    function nudge() {
+        const game = run;
+        if (!over && me()?.cpu) setTimeout(() => { if (game === run && root.classList.contains('open') && !busy && me().cpu) act('go', true); }, 900);
+    }
+
+    function info(sq) {
+        const o = own[sq.i];
+        const lines = sq.price ? [`Price ${money(sq.price)}`, o ? `Owner: ${o.owner.name}${o.mortgaged ? ' (mortgaged)' : ''}` : 'Not owned'] : [];
+        if (sq.type === 'P') lines.push(`Rent ${money(sq.rent[0])}, doubled with the full set`, `1–4 houses: ${sq.rent.slice(1, 5).map(money).join(', ')}`, `Hotel: ${money(sq.rent[5])}`, `Each house: ${money(HOUSE[sq.group])}`);
+        if (sq.type === 'T') lines.push('Rent by airports owned: ₦25, ₦50, ₦100, ₦200');
+        if (sq.type === 'U') lines.push('Rent: dice × 4, or × 10 with both');
+        return lines.join('\n');
+    }
+
+    function draw() {
+        const board = $('.n-board');
+        board.innerHTML = BOARD.map(sq => {
+            const i = sq.i, [row, col] = i <= 10 ? [11, 11 - i] : i <= 20 ? [21 - i, 1] : i <= 30 ? [1, i - 19] : [i - 29, 11];
+            const o = own[i], h = houses(sq), here = folk.filter(p => !p.out && p.at === i).map(p => p.emoji).join('');
+            const bar = sq.type === 'P' ? `<i style="background:${GROUPS[sq.group]}">${h === 5 ? '🏨' : '🏠'.repeat(h)}</i>` : '';
+            return `<button type="button" class="n-sq ${o?.mortgaged ? 'mort' : ''}" data-i="${i}" style="grid-area:${row}/${col}">${bar}<span>${sq.name}</span><em>${here}</em>${o ? `<u style="background:${o.owner.colour}"></u>` : ''}</button>`;
+        }).join('') + `<div class="n-mid"><b>NIGERIAN TYCOON</b><div class="n-dice">${FACES[dice[0] - 1]} ${FACES[dice[1] - 1]}</div><div>${me().emoji} ${me().name} is on ${BOARD[me().at].name}</div><div>Tap a square for details</div></div>`;
+        $('.n-list').innerHTML = '';
+        folk.forEach((p, i) => {
+            const chip = document.createElement('span');
+            chip.className = i === turn && !over ? 'now' : '';
+            chip.style.boxShadow = `inset 6px 0 0 ${p.colour}`;
+            chip.textContent = `${p.emoji} ${p.name} · ${p.out ? 'bankrupt' : money(p.cash)}${p.jail ? ' 🔒' : ''}`;
+            $('.n-list').appendChild(chip);
+        });
+        const go = $('[data-a="go"]');
+        go.textContent = rolled && !again ? 'End turn' : 'Roll dice';
+        root.querySelectorAll('[data-a]').forEach(b => { b.disabled = busy || over || (me().cpu && b.dataset.a !== 'end'); });
+    }
+
+    // Sell buildings and mortgage until the player can pay, or goes bankrupt
+    async function charge(p, amount, to) {
+        if (p.cpu && p.cash < amount) { raise(p, amount); if (p.cash < amount) await bankrupt(p, to); }
+        while (p.cash < amount && !p.out) {
+            const canRaise = owned(p).some(sq => houses(sq) || !own[sq.i].mortgaged);
+            const c = await ask(`${p.name} owes ${money(amount)}`, `Cash: ${money(p.cash)}`, canRaise ? ['🏗️ Sell or mortgage', '🤝 Trade', '💥 Declare bankruptcy'] : ['💥 Declare bankruptcy']);
+            if (canRaise && c === 0) await manage(p);
+            else if (canRaise && c === 1) await trade(p);
+            else await bankrupt(p, to);
+        }
+        if (p.out) return;
+        p.cash -= amount;
+        if (to) to.cash += amount;
+        draw();
+    }
+
+    // Receiving a mortgaged property costs 10% of its mortgage value at once
+    async function mortgageFee(p, list) {
+        const fee = list.filter(sq => own[sq.i]?.mortgaged).reduce((a, sq) => a + Math.ceil(sq.price * .05), 0);
+        if (!fee) return;
+        await tell(p, 'Mortgage interest', `${p.name} pays ${money(fee)} on mortgaged property received.`, 'Pay');
+        await charge(p, fee);
+    }
+
+    async function bankrupt(p, to) {
+        const list = owned(p), cash = p.cash;
+        p.out = true; p.cash = 0;
+        playSound('error');
+        if (to) {
+            to.cash += cash + list.reduce((a, sq) => a + houses(sq) * (HOUSE[sq.group] || 0) / 2, 0);
+            to.free.push(...p.free);
+            list.forEach(sq => { own[sq.i] = { owner: to, houses: 0, mortgaged: own[sq.i].mortgaged }; });
+            draw();
+            await mortgageFee(to, list);
+        } else {
+            p.free.forEach(deck => decks[deck].push(['Get out of jail free.', 'free']));
+            list.forEach(sq => { delete own[sq.i]; });
+            draw();
+            if (folk.filter(x => !x.out).length > 1) for (const sq of list) await auction(sq);
+        }
+        p.free = [];
+    }
+
+    async function auction(sq) {
+        let bidders = folk.filter(p => !p.out), price = 0, leader = null, n = turn;
+        while (bidders.length && !(bidders.length === 1 && leader === bidders[0])) {
+            n = (n + 1) % folk.length;
+            const p = folk[n];
+            if (!bidders.includes(p) || p === leader) continue;
+            const steps = [10, 50, 100].filter(x => price + x <= p.cash);
+            if (p.cpu) {
+                const value = sq.price * STYLE[level].bid * (completes(p, sq) ? 1.4 : 1);
+                if (price + 10 <= Math.min(value, p.cash - STYLE[level].keep / 2)) { price += 10; if (price + 40 <= value - 60) price += 40; leader = p; say(`${p.name} bids ${money(price)} for ${sq.name}.`); await sleep(500); }
+                else bidders = bidders.filter(x => x !== p);
+                continue;
+            }
+            const c = await ask(`🔨 Auction: ${sq.name}`, `${p.emoji} ${p.name} (${money(p.cash)})\nHighest: ${leader ? `${money(price)} by ${leader.name}` : 'no bids'}`, steps.map(x => `Bid ${money(price + x)}`).concat('Pass'));
+            if (c < steps.length) { price += steps[c]; leader = p; }
+            else bidders = bidders.filter(x => x !== p);
+        }
+        if (leader) { leader.cash -= price; own[sq.i] = { owner: leader, houses: 0 }; say(`🔨 ${leader.name} wins ${sq.name} for ${money(price)}.`); }
+        else say(`Nobody bid for ${sq.name}.`);
+    }
+
+    async function manage(p) {
+        for (;;) {
+            const list = owned(p);
+            const i = await ask(`🏗️ ${p.name} · ${money(p.cash)}`, list.length ? 'Choose a property' : 'You own nothing yet.', list.map(sq => `${sq.name}${houses(sq) === 5 ? ' 🏨' : ' 🏠'.repeat(houses(sq))}${own[sq.i].mortgaged ? ' (mortgaged)' : ''}`).concat('Done'));
+            if (i >= list.length) break;
+            const sq = list[i], o = own[sq.i], acts = [], b = bank();
+            const set = sq.type === 'P' ? group(sq.group) : [sq], built = set.some(x => houses(x));
+            const cost = HOUSE[sq.group], lift = Math.round(sq.price * .55);
+            // Building and selling must stay even across a colour set
+            if (sq.type === 'P' && wholeGroup(p, sq.group) && !set.some(x => own[x.i].mortgaged) && o.houses < 5 && o.houses === Math.min(...set.map(houses)) && p.cash >= cost && (o.houses === 4 ? b.hotels < 12 : b.houses < 32))
+                acts.push([`Build ${o.houses === 4 ? 'hotel' : 'house'} (${money(cost)})`, () => { o.houses++; p.cash -= cost; }]);
+            if (o.houses && o.houses === Math.max(...set.map(houses)) && (o.houses < 5 || b.houses + 4 <= 32))
+                acts.push([`Sell a building (+${money(cost / 2)})`, () => { o.houses--; p.cash += cost / 2; }]);
+            if (!o.mortgaged && !built) acts.push([`Mortgage (+${money(sq.price / 2)})`, () => { o.mortgaged = true; p.cash += sq.price / 2; }]);
+            if (o.mortgaged && p.cash >= lift) acts.push([`Lift mortgage (${money(lift)})`, () => { o.mortgaged = false; p.cash -= lift; }]);
+            const c = await ask(sq.name, info(sq), acts.map(a => a[0]).concat('Back'));
+            if (acts[c]) { acts[c][1](); playSound('point'); draw(); }
+        }
+        draw();
+    }
+
+    async function trade(p) {
+        const others = folk.filter(x => x !== p && !x.out);
+        const k = await ask('🤝 Trade', `${p.name} trades with…`, others.map(x => `${x.emoji} ${x.name}`).concat('Cancel'));
+        const q = others[k];
+        if (!q) return;
+        // Sets with buildings cannot be traded until the buildings are sold
+        const free = who => owned(who).filter(sq => sq.type !== 'P' || !group(sq.group).some(x => houses(x)));
+        const offer = async who => {
+            const picks = new Set();
+            let cash = 0, cards = 0;
+            for (;;) {
+                const list = free(who);
+                const i = await ask(`${who.name} gives`, `Cash: ${money(cash)}`, list.map(sq => `${picks.has(sq) ? '✅' : '⬜'} ${sq.name}`).concat('+ ₦50', '+ ₦200', 'Clear cash', 'Done', ...(who.free.length ? [`Jail cards: ${cards} of ${who.free.length}`] : [])));
+                if (i < list.length) picks.has(list[i]) ? picks.delete(list[i]) : picks.add(list[i]);
+                else if (i === list.length) cash = Math.min(who.cash, cash + 50);
+                else if (i === list.length + 1) cash = Math.min(who.cash, cash + 200);
+                else if (i === list.length + 2) cash = 0;
+                else if (i === list.length + 4) cards = (cards + 1) % (who.free.length + 1);
+                else return { picks: [...picks], cash, cards };
+            }
+        };
+        const a = await offer(p), b = await offer(q);
+        const text = o => [...o.picks.map(sq => sq.name), o.cash ? money(o.cash) : '', o.cards ? `${o.cards} jail card(s)` : ''].filter(Boolean).join(', ') || 'nothing';
+        if (q.cpu) {
+            const value = (o, to) => o.cash + o.cards * 50 + o.picks.reduce((t, sq) => t + sq.price * (completes(to, sq) ? 2 : 1), 0);
+            const margin = { Easy: .9, Medium: 1.1, Hard: 1.3, Extreme: 1.5 }[level];
+            // It never breaks up a set it already holds
+            if (b.picks.some(sq => sq.type === 'P' && wholeGroup(q, sq.group)) || value(a, q) < value(b, p) * margin) return ask(q.name, `No deal. ${q.name} wants a better offer.`, ['OK']);
+        }
+        const yes = q.cpu ? 0 : await ask('Do you both agree?', `${p.name} gives: ${text(a)}\n${q.name} gives: ${text(b)}`, ['✅ Both agree', '✖️ No deal']);
+        if (yes) return;
+        if (q.cpu) await ask(q.name, 'Deal accepted.', ['OK']);
+        a.picks.forEach(sq => { own[sq.i].owner = q; }); b.picks.forEach(sq => { own[sq.i].owner = p; });
+        p.cash += b.cash - a.cash; q.cash += a.cash - b.cash;
+        const fromP = p.free.splice(0, a.cards), fromQ = q.free.splice(0, b.cards);
+        q.free.push(...fromP); p.free.push(...fromQ);
+        playSound('success'); draw();
+        await mortgageFee(q, a.picks); await mortgageFee(p, b.picks);
+    }
+
+    function sendToJail(p) { p.at = 10; p.jail = 1; again = false; playSound('error'); say(`🔒 ${p.name} goes to jail.`); draw(); }
+
+    async function walk(p, steps) {
+        const way = steps > 0 ? 1 : -1;
+        for (let n = 0; n < Math.abs(steps); n++) {
+            p.at = (p.at + way + 40) % 40;
+            if (p.at === 0 && way > 0) { p.cash += 200; playSound('success'); }
+            draw(); playSound('timer'); await sleep(130);
+        }
+    }
+
+    async function land(p, card) {
+        const sq = BOARD[p.at], o = own[sq.i];
+        if (sq.price) {
+            if (!o) {
+                const wants = p.cash - sq.price >= STYLE[level].keep || (completes(p, sq) && p.cash >= sq.price);
+                const c = p.cpu ? (wants ? 0 : 1) : await ask(sq.name, info(sq), p.cash >= sq.price ? [`Buy for ${money(sq.price)}`, '🔨 Auction it'] : ['🔨 Auction it']);
+                if (p.cash >= sq.price && c === 0) { p.cash -= sq.price; own[sq.i] = { owner: p, houses: 0 }; playSound('success'); say(`${p.name} buys ${sq.name}.`); }
+                else await auction(sq);
+            } else if (o.owner !== p && !o.mortgaged) {
+                const count = owned(o.owner).filter(x => x.type === sq.type).length;
+                const thrown = card === 'utility' ? 2 + Math.floor(Math.random() * 6) + Math.floor(Math.random() * 6) : dice[0] + dice[1];
+                const rent = sq.type === 'T' ? 25 * 2 ** (count - 1) * (card === 'airport' ? 2 : 1) : sq.type === 'U' ? thrown * (card === 'utility' || count === 2 ? 10 : 4) : o.houses ? sq.rent[o.houses] : sq.rent[0] * (wholeGroup(o.owner, sq.group) ? 2 : 1);
+                await tell(p, sq.name, `${p.name} pays ${o.owner.name} ${money(rent)} rent.`, 'Pay');
+                await charge(p, rent, o.owner);
+            }
+        } else if (sq.name === 'Income Tax' || sq.name === 'Luxury Tax') {
+            const tax = sq.name === 'Income Tax' ? 200 : 100;
+            await tell(p, sq.name, `Pay ${money(tax)}.`, 'Pay');
+            await charge(p, tax);
+        } else if (sq.name === 'Go To Jail') sendToJail(p);
+        else if (sq.name === 'Chance' || sq.name === 'Community Fund') {
+            const drawn = decks[sq.name].shift();
+            const [text, act, value, hotel] = drawn;
+            // A jail card stays with the player until used
+            if (act !== 'free') decks[sq.name].push(drawn);
+            await tell(p, sq.name, text, 'OK');
+            if (act === 'cash') value > 0 ? p.cash += value : await charge(p, -value);
+            if (act === 'each') for (const x of folk.filter(y => y !== p && !y.out)) value > 0 ? await charge(x, value, p) : await charge(p, -value, x);
+            if (act === 'free') p.free.push(sq.name);
+            if (act === 'repairs') await charge(p, owned(p).reduce((a, x) => a + (houses(x) === 5 ? hotel : houses(x) * value), 0));
+            if (act === 'airport' || act === 'utility') {
+                const targets = BOARD.filter(x => x.type === (act === 'airport' ? 'T' : 'U'));
+                const next = targets.find(x => x.i > p.at) || targets[0];
+                await walk(p, (next.i - p.at + 40) % 40);
+                await land(p, act);
+            }
+            if (act === 'jail') sendToJail(p);
+            if (act === 'move') { await walk(p, (value - p.at + 40) % 40); await land(p); }
+            if (act === 'back') { await walk(p, -value); await land(p); }
+        }
+        draw();
+    }
+
+    async function roll() {
+        const p = me(), game = run;
+        let leaving = false;
+        if (p.jail) {
+            const options = ['🎲 Try for doubles', 'Pay ₦50', ...(p.free.length ? ['Use free card'] : [])];
+            const early = BOARD.filter(x => x.price && !own[x.i]).length > 10;
+            const c = p.cpu ? (p.free.length ? 2 : early && p.cash > 300 ? 1 : 0) : await ask(`🔒 ${p.name} is in jail`, `Attempt ${p.jail} of 3`, options);
+            if (c === 1) { await charge(p, 50); p.jail = 0; }
+            if (c === 2) { decks[p.free.shift()].push(['Get out of jail free.', 'free']); p.jail = 0; }
+        }
+        if (p.out) return;
+        for (let i = 0; i < 7; i++) { dice = dice.map(() => 1 + Math.floor(Math.random() * 6)); draw(); await sleep(70); }
+        if (game !== run) return;
+        const double = dice[0] === dice[1], total = dice[0] + dice[1];
+        rolled = true; again = false;
+        say(`${p.name} rolled ${total}${double ? ' (doubles)' : ''}.`);
+        if (p.jail) {
+            if (double) { p.jail = 0; leaving = true; }
+            else if (p.jail < 3) { p.jail++; return; }
+            else { await charge(p, 50); p.jail = 0; if (p.out) return; }
+        } else if (double && ++doubles === 3) return sendToJail(p);
+        again = double && !leaving;
+        await walk(p, total);
+        await land(p);
+    }
+
+    function finish(winner) {
+        over = true; busy = false;
+        // Games with computer players do not change the leaderboard
+        const p = !folk.some(x => x.cpu) && players.find(x => x.name === winner.name);
+        if (p) { p.points = (p.points || 0) + 1; if (teamModeEnabled && teams[p.team]) teams[p.team].points = (teams[p.team].points || 0) + 1; savePlayers(); renderAll(); }
+        draw(); say(`🏆 ${winner.name} is the Nigerian Tycoon, worth ${money(worth(winner))}!${p ? ' +1 point' : ''}`);
+        createConfetti(70); playSound('levelup');
+    }
+
+    function endTurn() {
+        do { turn = (turn + 1) % folk.length; } while (me().out);
+        rolled = false; again = false; doubles = 0;
+        say(`${me().name}’s turn.`);
+    }
+
+    async function act(kind, auto) {
+        if (busy || over || (me().cpu && !auto)) return;
+        busy = true; draw();
+        const game = run;
+        if (kind === 'go') { if (rolled && !again) endTurn(); else { if (me().cpu) improve(me()); await roll(); } }
+        if (kind === 'manage') await manage(me());
+        if (kind === 'trade') await trade(me());
+        if (kind === 'end') {
+            const c = await ask('Finish the game?', 'The player worth the most in cash, property and buildings wins.', ['Finish now', 'Keep playing']);
+            if (c === 0) return finish(folk.filter(p => !p.out).reduce((a, b) => worth(b) > worth(a) ? b : a));
+        }
+        if (game !== run) return;
+        busy = false;
+        const left = folk.filter(p => !p.out);
+        if (left.length === 1) return finish(left[0]);
+        // With no people left in the game, the richest computer player wins
+        if (left.every(x => x.cpu)) return finish(left.reduce((a, b) => worth(b) > worth(a) ? b : a));
+        if (me().out) endTurn();
+        draw();
+        nudge();
+    }
+
+    async function openingRoll() {
+        const game = run;
+        busy = true; draw();
+        let tied = folk, lines = [];
+        while (tied.length > 1) {
+            const rolls = tied.map(p => ({ p, n: 2 + Math.floor(Math.random() * 6) + Math.floor(Math.random() * 6) }));
+            lines.push(rolls.map(r => `${r.p.emoji} ${r.p.name}: ${r.n}`).join('\n'));
+            const high = Math.max(...rolls.map(r => r.n));
+            tied = rolls.filter(r => r.n === high).map(r => r.p);
+        }
+        turn = folk.indexOf(tied[0]);
+        await ask('🎲 Who starts?', `${lines.join('\n\nTie, roll again:\n')}\n\n${tied[0].name} goes first.`, ['Start']);
+        if (game !== run) return;
+        busy = false; draw(); say(`${me().name} starts.`); nudge();
+    }
+
+    function setup() {
+        const card = $('.n-setup .sx-card');
+        card.innerHTML = '';
+        chosen = chosen.filter(n => players.some(p => p.name === n));
+        const open = () => {
+            openPicker('Choose players', players.map(p => `${chosen.includes(p.name) ? '✅' : '⬜'} ${p.name}`), i => {
+                const n = players[i].name;
+                chosen = chosen.includes(n) ? chosen.filter(x => x !== n) : chosen.length < 8 ? [...chosen, n] : chosen;
+                setup(); open();
+            });
+            document.querySelector('#picker .picker-cancel').textContent = 'Done';
+        };
+        const line = document.createElement('div');
+        line.className = 'sx-field';
+        line.innerHTML = `<span>Players</span><button type="button" class="sx-chip">${chosen.length} picked ▾</button>`;
+        line.querySelector('button').onclick = open;
+        card.appendChild(line);
+        bots = Math.min(bots, 8 - chosen.length);
+        const counts = [...Array(9 - chosen.length).keys()];
+        setupField(card, 'Computer players', String(bots), counts.map(String), k => { bots = counts[k]; setup(); });
+        const levels = Object.keys(STYLE);
+        if (bots) setupField(card, 'Difficulty', level, levels, k => { level = levels[k]; setup(); });
+        const ok = chosen.length >= 1 && chosen.length + bots >= 2;
+        $('.n-note').textContent = ok ? 'Everyone starts with ₦1,500.' : 'Pick at least one player, and two in total.';
+        $('.n-start').disabled = !ok;
+    }
+
+    window.openTycoon = function () {
+        root.classList.add('open');
+        // Returning to an unfinished game carries on where it stopped
+        const resume = folk.length && !over && !busy;
+        $('.n-setup').hidden = resume; $('.n-play').hidden = !resume;
+        if (resume) { draw(); nudge(); } else setup();
+    };
+    $('.n-close').onclick = () => root.classList.remove('open');
+    $('.n-start').onclick = () => {
+        const colours = ['#7c3aed', '#0ea5e9', '#f59e0b', '#10b981', '#ec4899', '#f97316', '#1e3a8a', '#64748b'];
+        folk = chosen.map((n, i) => ({ name: n, emoji: players.find(p => p.name === n)?.emoji || '😀', colour: colours[i], cash: 1500, at: 0, jail: 0, free: [], out: false }));
+        const bot = cpuPlayer(level);
+        for (let k = 0; k < bots; k++) folk.push({ name: bot.name + (bots > 1 ? ' ' + (k + 1) : ''), emoji: bot.emoji, colour: colours[folk.length], cash: 1500, at: 0, jail: 0, free: [], out: false, cpu: true });
+        own = {}; turn = 0;
+        decks = {};
+        Object.entries(DECKS).forEach(([name, list]) => { decks[name] = [...list].sort(() => Math.random() - .5); }); rolled = false; again = false; doubles = 0; busy = false; over = false; run++;
+        $('.n-setup').hidden = true; $('.n-play').hidden = false; $('.n-pop').hidden = true;
+        draw(); openingRoll();
+    };
+    root.querySelectorAll('[data-a]').forEach(b => { b.onclick = () => act(b.dataset.a); });
+    $('.n-board').onclick = e => { const el = e.target.closest('.n-sq'); if (el && !busy) { const sq = BOARD[el.dataset.i]; ask(sq.name, info(sq) || 'No property here.', ['Close']); } };
+})();
+</script>
+<style>
+/* Phones: games two to a row */
+@media (max-width:599px) {
+ .game-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:12px !important; }
+ .game-grid .game-card { min-width:0; min-height:190px !important; padding:12px 6px !important; border-radius:22px !important; justify-content:center; }
+ .game-grid .game-card .emoji { font-size:3rem !important; }
+ .game-grid .game-card .title { font-size:1rem !important; line-height:1.2; overflow-wrap:anywhere; }
+ .game-grid .game-card .desc { font-size:14px !important; line-height:1.25; }
+ .game-grid .game-card .play-badge { min-height:40px !important; padding:0 16px !important; font-size:14px !important; margin-top:auto !important; }
+ .mind-grid { margin-top:12px !important; }
+}
+</style>
 </body>
 </html>
