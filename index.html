@@ -11366,8 +11366,15 @@ openMindGames = function (tab) {
  #nt .n-a { grid-column:1; grid-row:1; align-self:end; } #nt .n-b { grid-column:3; grid-row:1; align-self:end; margin-top:56px; }
  #nt .n-play > .n-status { grid-column:1; grid-row:2; align-self:start; }
  #nt .n-play > .n-row:not(.n-seats) { grid-column:3; grid-row:2; flex-direction:column; align-self:start; }
- #nt .n-play > .n-row:not(.n-seats) ~ .n-row:not(.n-seats) { grid-column:1; grid-row:3; }
+ #nt .n-play > .n-row:not(.n-seats) ~ .n-row:not(.n-seats) { grid-column:1; grid-row:2; margin-top:52px; }
 }
+
+/* Names: medium weight, whole words, clear of the colour bar */
+#nt .n-sq { padding:2cqw 1px 1.1cqw; line-height:1.12; font-weight:600; justify-content:center; gap:1px; }
+#nt .n-sq span { display:block; width:100%; font-weight:600; word-break:keep-all; overflow-wrap:normal; hyphens:none; }
+#nt .n-sq small { font-weight:700; line-height:1.1; white-space:nowrap; }
+#nt .n-sq i { height:1.8cqw; font-size:1.5cqw; line-height:1.8cqw; } #nt .n-sq u { height:1cqw; }
+#nt .n-sq em { top:0; bottom:auto; font-size:2.2cqw; line-height:1.1; z-index:2; }
 </style>
 <button type="button" class="n-close" aria-label="Close">✕</button>
 <div class="n-setup"><h2>🏙️ Nigerian Tycoon</h2><div class="sx-card"></div><p class="n-note"></p><button type="button" class="n-main n-start">Start game</button></div>
@@ -11424,6 +11431,13 @@ openMindGames = function (tab) {
     const say = t => { $('.n-status').textContent = t; };
     const money = n => '₦' + n.toLocaleString();
     const owned = p => BOARD.filter(sq => own[sq.i]?.owner === p);
+    // Same colours, airports and utilities stay together; sets of two or more come first
+    function arranged(p) {
+        const list = owned(p), key = sq => sq.type === 'P' ? 'P' + sq.group : sq.type;
+        const count = {}, first = {};
+        list.forEach(sq => { count[key(sq)] = (count[key(sq)] || 0) + 1; first[key(sq)] ??= sq.i; });
+        return list.sort((a, b) => (count[key(b)] > 1) - (count[key(a)] > 1) || first[key(a)] - first[key(b)] || a.i - b.i);
+    }
     const group = g => BOARD.filter(sq => sq.type === 'P' && sq.group === g);
     const wholeGroup = (p, g) => group(g).every(sq => own[sq.i]?.owner === p);
     const houses = sq => own[sq.i]?.houses || 0;
@@ -11559,7 +11573,7 @@ openMindGames = function (tab) {
     const tint = sq => sq.type === 'P' ? GROUPS[sq.group] : sq.type === 'T' ? '#0f766e' : '#64748b';
     // What a player owns, shown without disturbing the game
     function holdings(p) {
-        const card = $('.n-view .n-card'), list = owned(p);
+        const card = $('.n-view .n-card'), list = arranged(p);
         card.innerHTML = '<h2></h2><p></p>';
         card.querySelector('h2').textContent = `${p.emoji} ${p.name}`;
         card.querySelector('p').textContent = `Cash ${money(p.cash)} · Total worth ${money(worth(p))}\n${list.length ? list.length + ' owned' : 'No properties yet'}`;
@@ -11577,6 +11591,20 @@ openMindGames = function (tab) {
         $('.n-view').hidden = false;
     }
 
+    // Each name takes the largest comfortable size at which it fits its own square
+    function fitNames() {
+        const board = $('.n-board'), width = board.clientWidth;
+        if (!width) return;
+        board.querySelectorAll('.n-sq').forEach(square => {
+            const name = square.querySelector('span'), price = square.querySelector('small');
+            let size = Math.min(14, Math.max(9, width * .0185));
+            const apply = () => { name.style.fontSize = size + 'px'; price.style.fontSize = Math.max(7, size * .92) + 'px'; };
+            apply();
+            while (size > 6 && (name.scrollWidth > name.clientWidth || square.scrollHeight > square.clientHeight)) { size -= .5; apply(); }
+        });
+    }
+    new ResizeObserver(() => fitNames()).observe($('.n-board'));
+
     function draw() {
         const board = $('.n-board');
         board.innerHTML = BOARD.map(sq => {
@@ -11584,7 +11612,7 @@ openMindGames = function (tab) {
             const o = own[i], h = houses(sq), here = folk.filter(p => !p.out && p.at === i).map(p => p.emoji).join('');
             const bar = sq.type === 'P' ? `<i style="background:${GROUPS[sq.group]}">${h === 5 ? '🏨' : '🏠'.repeat(h)}</i>` : '';
             const cost = sq.price ? money(sq.price) : sq.name === 'Income Tax' ? 'Pay ₦200' : sq.name === 'Luxury Tax' ? 'Pay ₦100' : '';
-            return `<button type="button" class="n-sq ${o?.mortgaged ? 'mort' : ''} ${!over && me().at === i ? 'cur' : ''}" data-i="${i}" style="grid-area:${row}/${col}">${bar}<span>${SHORT[sq.name] || sq.name}</span><small>${cost}</small><em>${here}</em>${o ? `<u style="background:${o.owner.colour}"></u>` : ''}</button>`;
+            return `<button type="button" class="n-sq ${o?.mortgaged ? 'mort' : ''} ${!over && me().at === i ? 'cur' : ''}" data-i="${i}" style="grid-area:${row}/${col}">${bar}<span>${sq.name.replace(' International', '')}</span><small>${cost}</small><em>${here}</em>${o ? `<u style="background:${o.owner.colour}"></u>` : ''}</button>`;
         }).join('') + `<div class="n-mid"><b>NIGERIAN TYCOON</b><div class="n-dice">${pips(dice[0])}${pips(dice[1])}</div><div>${me().emoji} ${me().name} is on ${BOARD[me().at].name}</div><div>Tap a square for details</div></div>`;
         // Half the players sit on one side of the board, half on the other
         const sides = [$('.n-a'), $('.n-b')];
@@ -11599,9 +11627,10 @@ openMindGames = function (tab) {
             seat.querySelector('b').textContent = p.emoji;
             seat.querySelector('span').textContent = p.name + (p.jail ? ' 🔒' : '');
             seat.querySelector('strong').textContent = p.out ? 'bankrupt' : money(p.cash);
-            seat.querySelector('em').innerHTML = owned(p).map(sq => `<i style="background:${tint(sq)}"></i>`).join('');
+            seat.querySelector('em').innerHTML = arranged(p).map(sq => `<i style="background:${tint(sq)}"></i>`).join('');
             sides[i < Math.ceil(folk.length / 2) ? 0 : 1].appendChild(seat);
         });
+        fitNames();
         // Keep the player on turn in view when the board is enlarged
         const here = board.querySelector(`[data-i="${me().at}"]`), wrap = $('.n-wrap');
         if (here) wrap.scrollTo({ left: here.offsetLeft - wrap.clientWidth / 2, top: here.offsetTop - wrap.clientHeight / 2 });
@@ -11676,7 +11705,7 @@ openMindGames = function (tab) {
 
     async function manage(p) {
         for (;;) {
-            const list = owned(p);
+            const list = arranged(p);
             const i = await ask(`🏗️ ${p.name} · ${money(p.cash)}`, list.length ? 'Choose a property' : 'You own nothing yet.', list.map(sq => `${sq.name}${houses(sq) === 5 ? ' 🏨' : ' 🏠'.repeat(houses(sq))}${own[sq.i].mortgaged ? ' (mortgaged)' : ''}`).concat('Done'));
             if (i >= list.length) break;
             const sq = list[i], o = own[sq.i], acts = [], b = bank();
@@ -11701,7 +11730,7 @@ openMindGames = function (tab) {
         const q = others[k];
         if (!q) return;
         // Sets with buildings cannot be traded until the buildings are sold
-        const free = who => owned(who).filter(sq => sq.type !== 'P' || !group(sq.group).some(x => houses(x)));
+        const free = who => arranged(who).filter(sq => sq.type !== 'P' || !group(sq.group).some(x => houses(x)));
         const offer = async who => {
             const picks = new Set();
             let cash = 0, cards = 0;
