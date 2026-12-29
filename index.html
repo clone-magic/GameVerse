@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
-    <title>🎮 ARCADE PARTY</title>
+    <title>🎮 GameVerse</title>
     <link rel="icon" href="favicon.png" />
     <style>
         
@@ -2327,7 +2327,7 @@ body[data-spin="team"] #spinSetupBox, body[data-spin="team"] #spinMainBox { --ga
                 <h2>ACCESS DENIED</h2>
                 <p>🔒 This section is restricted to the Game Administrator.</p>
                 <p>📧 Contact the admin for access.</p>
-                <div class="license">© 2026 ARCADE PARTY<br>All Rights Reserved.</div>
+                <div class="license">© 2026 GameVerse<br>All Rights Reserved.</div>
                 <button class="btn-back" onclick="closeLockScreen()">← BACK TO GAME</button>
             </div>
         </div>
@@ -2485,7 +2485,7 @@ body[data-spin="team"] #spinSetupBox, body[data-spin="team"] #spinMainBox { --ga
                 <div class="wt-progress-fill" id="wtProgressFill"></div>
             </div>
             <span class="wt-icon" id="wtIcon">🎮</span>
-            <h2 id="wtTitle">Welcome to ARCADE PARTY!</h2>
+            <h2 id="wtTitle">Welcome to GameVerse!</h2>
             <div class="wt-subtitle" id="wtSubtitle">Your all-in-one party game hub</div>
             <div class="wt-content" id="wtContent">
                 <p>Get ready to play the best party games with your friends!</p>
@@ -2506,8 +2506,7 @@ body[data-spin="team"] #spinSetupBox, body[data-spin="team"] #spinMainBox { --ga
         <nav class="sidebar" id="sidebar">
             <div class="brand">
                 🎮<br>
-                <span style="font-size:0.5rem;">ARCADE</span>
-                <div class="sub">PARTY</div>
+                <span style="font-size:0.5rem;text-transform:none;">GameVerse</span>
             </div>
             <button class="nav-item active" onclick="navigateTo('home')" data-page="home">
                 <span class="icon">🏠</span>
@@ -6914,7 +6913,7 @@ body[data-spin="team"] #spinSetupBox, body[data-spin="team"] #spinMainBox { --ga
 
         let walkthroughStep = 0;
         const walkthroughSteps = [
-            { icon: '🎮', title: 'Welcome to ARCADE PARTY', subtitle: 'Games for parties and teams',
+            { icon: '🎮', title: 'Welcome to GameVerse', subtitle: 'Games for parties and teams',
               content: `<ul class="wt-step-list"><li><span class="li-icon">🎉</span> Thirteen games on the Games tab, plus Spin the Bottle.</li><li><span class="li-icon">📺</span> Play on one phone, tablet or screen.</li></ul>`,
               primaryText: 'NEXT →', primaryAction: 'walkthroughNext' },
             { icon: '👥', title: 'Players', subtitle: 'Add everyone first',
@@ -7295,7 +7294,7 @@ body[data-spin="team"] #spinSetupBox, body[data-spin="team"] #spinMainBox { --ga
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `arcade_party_${new Date().toISOString().slice(0, 10)}.json`;
+            a.download = `gameverse_${new Date().toISOString().slice(0, 10)}.json`;
             a.click();
             URL.revokeObjectURL(url);
             playSound('success');
@@ -7344,7 +7343,7 @@ body[data-spin="team"] #spinSetupBox, body[data-spin="team"] #spinMainBox { --ga
         }
 
         function shareLeaderboard() {
-            let text = '🎮 ARCADE PARTY RESULTS 🎮\n\n';
+            let text = '🎮 GameVerse RESULTS 🎮\n\n';
             if (teamModeEnabled) {
                 const sorted = [...teams].sort((a, b) => b.points - a.points);
                 sorted.forEach((t, i) => {
