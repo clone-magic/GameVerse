@@ -10865,8 +10865,6 @@ openMindGames = function (tab) {
         dice.classList.remove('roll');
         if (game !== run) return;
         const roll = 1 + Math.floor(Math.random() * 6);
-        await dice3d([roll]);
-        if (game !== run) return;
         dice.textContent = FACES[roll - 1];
         say(`${token.name} rolled ${roll}.`);
         await sleep(400);
@@ -11213,8 +11211,6 @@ openMindGames = function (tab) {
         boxes.forEach(b => b.classList.remove('roll'));
         if (game !== run) return;
         dice = [0, 1].map(() => ({ value: 1 + Math.floor(Math.random() * 6), used: false }));
-        await dice3d(dice.map(d => d.value));
-        if (game !== run) return;
         busy = false;
         picked = -1;
         paint();
@@ -11375,6 +11371,30 @@ openMindGames = function (tab) {
 #nt .n-sq small { font-weight:700; line-height:1.1; white-space:nowrap; }
 #nt .n-sq i { height:1.8cqw; font-size:1.5cqw; line-height:1.8cqw; } #nt .n-sq u { height:1cqw; }
 #nt .n-sq em { top:0; bottom:auto; font-size:2.2cqw; line-height:1.1; z-index:2; }
+#nt .n-deed { flex:0 0 auto; border:3px solid #111827; border-radius:12px; padding:8px; background:#fff; color:#111827; }
+#nt .n-head { display:flex; flex-direction:column; gap:2px; padding:14px 8px; border:2px solid #111827; margin-bottom:6px; }
+#nt .n-head small { font-size:12px; letter-spacing:3px; font-weight:800; } #nt .n-head strong { font-size:1.25rem; }
+#nt .n-line { display:flex; justify-content:space-between; gap:10px; padding:4px 6px; font-size:15px; text-align:left; }
+#nt .n-line.rule { border-top:2px solid #111827; margin-top:4px; padding-top:8px; }
+#nt .n-owner { margin-top:6px; font-weight:800; font-size:14px; }
+#nt .n-sheet { position:fixed; inset:0; z-index:5; overflow-y:auto; padding:56px 8px 24px; background:#052e16; }
+#nt .n-box { width:min(100%,720px); margin:0 auto; display:flex; flex-direction:column; gap:10px; }
+#nt .n-box h2 { font-size:1.4rem; } #nt .n-box h3 { margin:0; font-size:1rem; }
+#nt .n-box button { min-height:44px; padding:0 14px; border:2px solid #bbf7d0; background:#fff; color:#14532d; font-weight:800; }
+#nt .n-box .n-go { background:#fde047; border-color:#fde047; color:#3b2a06; }
+#nt .n-cash { align-self:center; padding:6px 18px; border-radius:999px; background:#fde047; color:#3b2a06; font-weight:900; }
+#nt .n-bar { border-left:14px solid; padding:2px 10px; text-align:left; font-weight:800; }
+#nt .n-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; }
+#nt .n-cols { display:grid; grid-template-columns:1fr 1fr; gap:8px; align-items:start; }
+#nt .n-col { display:flex; flex-direction:column; gap:8px; min-width:0; padding:8px; border-radius:16px; background:#ffffff1f; }
+#nt .n-mini { display:flex; flex-direction:column; gap:3px; padding:0 6px 8px; overflow:hidden; border:3px solid transparent; border-radius:12px; background:#fff; color:#14532d; }
+#nt .n-mini i { display:block; height:16px; margin:0 -6px 4px; }
+#nt .n-mini span { font-weight:800; font-size:14px; line-height:1.2; } #nt .n-mini small { font-weight:700; font-size:13px; }
+#nt .n-mini.tap { cursor:pointer; } #nt .n-mini.on { border-color:#fde047; background:#fef9c3; box-shadow:0 0 0 2px #fde047; }
+#nt .n-acts { display:flex; flex-direction:column; gap:4px; margin-top:4px; }
+#nt .n-acts button { min-height:36px; font-size:13px !important; }
+#nt .n-step { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px; }
+#nt .n-step b { width:100%; font-size:1.2rem; } #nt .n-step button { min-width:44px; padding:0 8px; }
 </style>
 <button type="button" class="n-close" aria-label="Close">✕</button>
 <div class="n-setup"><h2>🏙️ Nigerian Tycoon</h2><div class="sx-card"></div><p class="n-note"></p><button type="button" class="n-main n-start">Start game</button></div>
@@ -11389,6 +11409,7 @@ openMindGames = function (tab) {
 <div class="n-pop" hidden><div class="n-card"></div></div>
 <div class="n-pop n-view" hidden><div class="n-card"></div></div>
 <div class="n-pop n-show" hidden><div class="n-card"></div></div>
+<div class="n-sheet" hidden><div class="n-box"></div></div>
 </div>
 </div>
 <script>
@@ -11451,13 +11472,10 @@ openMindGames = function (tab) {
             card.querySelector('h2').textContent = title;
             const about = BOARD.find(x => x.price && title.endsWith(x.name));
             if (about) {
-                const band = document.createElement('div');
-                band.className = 'n-band';
-                band.style.background = about.type === 'P' ? GROUPS[about.group] : about.type === 'T' ? '#0f766e' : '#64748b';
-                band.textContent = about.type === 'T' ? '✈️' : about.type === 'U' ? '💡' : '';
-                card.prepend(band);
+                card.querySelector('h2').remove();
+                if (text === info(about)) card.querySelector('p').remove();
+                card.prepend(deed(about));
             }
-            card.querySelector('p').textContent = text;
             options.forEach((label, i) => {
                 const b = document.createElement('button');
                 b.type = 'button'; b.textContent = label;
@@ -11531,7 +11549,7 @@ openMindGames = function (tab) {
         if (q.cpu) {
             yes = !completes(p, sq) ? cash + (swap?.price || 0) >= sq.price * 1.3 : cash + (swap?.price || 0) >= sq.price * 2;
             if (yes) await popCard('🤝 Deal done', '#0f766e', terms, true);
-        } else yes = await ask(`🤝 A deal for ${q.name}`, terms, ['✅ Accept', '✖️ Decline']) === 0;
+        } else return negotiate(q, p, { give: side([sq]), get: side(swap ? [swap] : [], cash) }, true);
         if (!yes) { say(`${q.name} turns down ${p.name}’s offer.`); return; }
         own[sq.i].owner = p;
         if (swap) own[swap.i].owner = q;
@@ -11703,25 +11721,174 @@ openMindGames = function (tab) {
         else say(`Nobody bid for ${sq.name}.`);
     }
 
+    const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text !== undefined) x.textContent = text; return x; };
+    const button = (text, cls, run) => { const x = el('button', cls, text); x.type = 'button'; x.onclick = run; return x; };
+
+    // A title deed laid out like the classic property card
+    function deed(sq) {
+        const card = el('div', 'n-deed'), head = el('div', 'n-head'), o = own[sq.i];
+        head.style.background = tint(sq);
+        head.style.color = sq.type === 'P' && [1, 2, 3, 5].includes(sq.group) ? '#1f2937' : '#fff';
+        head.append(el('small', '', sq.type === 'P' ? 'TITLE DEED' : sq.type === 'T' ? '✈️ AIRPORT' : '💡 UTILITY'), el('strong', '', sq.name.toUpperCase()));
+        card.appendChild(head);
+        const line = (label, value, cls) => { const row = el('div', 'n-line ' + (cls || '')); row.append(el('span', '', label), el('b', '', value)); card.appendChild(row); };
+        if (sq.type === 'P') {
+            line('Rent', money(sq.rent[0]));
+            line('With the full colour set', money(sq.rent[0] * 2));
+            [1, 2, 3, 4].forEach(n => line(`With ${'🏠'.repeat(n)}`, money(sq.rent[n])));
+            line('With a 🏨 hotel', money(sq.rent[5]));
+            line('Each house or hotel', money(HOUSE[sq.group]), 'rule');
+        } else if (sq.type === 'T') [25, 50, 100, 200].forEach((v, n) => line(`${n + 1} airport${n ? 's' : ''} owned`, money(v)));
+        else { line('1 utility owned', '4 × dice'); line('Both utilities owned', '10 × dice'); }
+        line('Price', money(sq.price), 'rule');
+        line('Mortgage value', money(sq.price / 2));
+        card.appendChild(el('div', 'n-owner', o ? `${o.owner.emoji} Owned by ${o.owner.name}${o.mortgaged ? ' · MORTGAGED' : ''}` : 'Not yet owned'));
+        return card;
+    }
+
+    // A small colour-banded card used in the trade and manage screens
+    function mini(sq) {
+        const card = el('div', 'n-mini'), band = el('i');
+        band.style.background = tint(sq);
+        const h = houses(sq);
+        card.append(band, el('span', '', sq.name), el('small', '', `${money(sq.price)}${h === 5 ? ' · 🏨' : h ? ' · ' + '🏠'.repeat(h) : ''}${own[sq.i]?.mortgaged ? ' · mortgaged' : ''}`));
+        return card;
+    }
+
+    function sheet(build) {
+        return new Promise(done => {
+            const view = $('.n-sheet'), box = view.firstElementChild;
+            const finish = value => { view.hidden = true; done(value); };
+            const render = () => { const top = view.scrollTop; box.innerHTML = ''; build(box, finish, render); view.hidden = false; view.scrollTop = top; };
+            view.scrollTop = 0;
+            render();
+        });
+    }
+
     async function manage(p) {
-        for (;;) {
+        await sheet((box, finish, render) => {
+            box.append(el('h2', '', `🏗️ ${p.emoji} ${p.name}’s properties`), el('div', 'n-cash', `Cash ${money(p.cash)}`));
             const list = arranged(p);
-            const i = await ask(`🏗️ ${p.name} · ${money(p.cash)}`, list.length ? 'Choose a property' : 'You own nothing yet.', list.map(sq => `${sq.name}${houses(sq) === 5 ? ' 🏨' : ' 🏠'.repeat(houses(sq))}${own[sq.i].mortgaged ? ' (mortgaged)' : ''}`).concat('Done'));
-            if (i >= list.length) break;
-            const sq = list[i], o = own[sq.i], acts = [], b = bank();
-            const set = sq.type === 'P' ? group(sq.group) : [sq], built = set.some(x => houses(x));
-            const cost = HOUSE[sq.group], lift = Math.round(sq.price * .55);
-            // Building and selling must stay even across a colour set
-            if (sq.type === 'P' && wholeGroup(p, sq.group) && !set.some(x => own[x.i].mortgaged) && o.houses < 5 && o.houses === Math.min(...set.map(houses)) && p.cash >= cost && (o.houses === 4 ? b.hotels < 12 : b.houses < 32))
-                acts.push([`Build ${o.houses === 4 ? 'hotel' : 'house'} (${money(cost)})`, () => { o.houses++; p.cash -= cost; }]);
-            if (o.houses && o.houses === Math.max(...set.map(houses)) && (o.houses < 5 || b.houses + 4 <= 32))
-                acts.push([`Sell a building (+${money(cost / 2)})`, () => { o.houses--; p.cash += cost / 2; }]);
-            if (!o.mortgaged && !built) acts.push([`Mortgage (+${money(sq.price / 2)})`, () => { o.mortgaged = true; p.cash += sq.price / 2; }]);
-            if (o.mortgaged && p.cash >= lift) acts.push([`Lift mortgage (${money(lift)})`, () => { o.mortgaged = false; p.cash -= lift; }]);
-            const c = await ask(sq.name, info(sq), acts.map(a => a[0]).concat('Back'));
-            if (acts[c]) { acts[c][1](); playSound('point'); draw(); }
-        }
+            if (!list.length) box.appendChild(el('p', '', 'You own nothing yet.'));
+            let last = '';
+            let grid;
+            list.forEach(sq => {
+                const key = sq.type === 'P' ? 'P' + sq.group : sq.type;
+                if (key !== last) {
+                    last = key;
+                    const bar = el('div', 'n-bar', sq.type === 'T' ? '✈️ Airports' : sq.type === 'U' ? '💡 Utilities' : wholeGroup(p, sq.group) ? 'Full set' : `${group(sq.group).filter(x => own[x.i]?.owner === p).length} of ${group(sq.group).length}`);
+                    bar.style.borderColor = tint(sq);
+                    grid = el('div', 'n-grid');
+                    box.append(bar, grid);
+                }
+                const o = own[sq.i], card = mini(sq), row = el('div', 'n-acts'), b = bank();
+                const set = sq.type === 'P' ? group(sq.group) : [sq], built = set.some(x => houses(x));
+                const cost = HOUSE[sq.group], lift = Math.round(sq.price * .55);
+                const act = (label, run) => row.appendChild(button(label, '', () => { run(); playSound('point'); draw(); render(); }));
+                // Building and selling must stay even across a colour set
+                if (sq.type === 'P' && wholeGroup(p, sq.group) && !set.some(x => own[x.i].mortgaged) && o.houses < 5 && o.houses === Math.min(...set.map(houses)) && p.cash >= cost && (o.houses === 4 ? b.hotels < 12 : b.houses < 32))
+                    act(`Build ${money(cost)}`, () => { o.houses++; p.cash -= cost; });
+                if (o.houses && o.houses === Math.max(...set.map(houses)) && (o.houses < 5 || b.houses + 4 <= 32)) act(`Sell +${money(cost / 2)}`, () => { o.houses--; p.cash += cost / 2; });
+                if (!o.mortgaged && !built) act(`Mortgage +${money(sq.price / 2)}`, () => { o.mortgaged = true; p.cash += sq.price / 2; });
+                if (o.mortgaged && p.cash >= lift) act(`Lift ${money(lift)}`, () => { o.mortgaged = false; p.cash -= lift; });
+                card.appendChild(row);
+                grid.appendChild(card);
+            });
+            box.appendChild(button('Done', 'n-go', () => finish()));
+        });
         draw();
+    }
+
+    // Sets with buildings cannot be traded until the buildings are sold
+    const tradable = who => arranged(who).filter(sq => sq.type !== 'P' || !group(sq.group).some(x => houses(x)));
+    const side = (picks = [], cash = 0, cards = 0) => ({ picks: new Set(picks), cash, cards });
+    const summary = o => [...[...o.picks].map(sq => sq.name), o.cash ? money(o.cash) : '', o.cards ? `${o.cards} jail card(s)` : ''].filter(Boolean).join(', ') || 'nothing';
+
+    // Two columns; "left" is what p gives and "right" what p receives
+    function dealEditor(p, q, deal, title, label) {
+        const d = { give: side(deal.give.picks, deal.give.cash, deal.give.cards), get: side(deal.get.picks, deal.get.cash, deal.get.cards) };
+        return sheet((box, finish, render) => {
+            box.appendChild(el('h2', '', title));
+            const cols = el('div', 'n-cols');
+            [[d.give, p, `${p.emoji} ${p.name} gives`], [d.get, q, `${q.emoji} ${q.name} gives`]].forEach(([o, who, heading]) => {
+                const col = el('div', 'n-col');
+                col.append(el('h3', '', heading));
+                const money_ = el('div', 'n-step');
+                money_.append(button('−50', '', () => { o.cash = Math.max(0, o.cash - 50); render(); }), el('b', '', money(o.cash)),
+                    button('+50', '', () => { o.cash = Math.min(who.cash, o.cash + 50); render(); }), button('+200', '', () => { o.cash = Math.min(who.cash, o.cash + 200); render(); }));
+                col.appendChild(money_);
+                if (who.free.length) col.appendChild(button(`Jail cards: ${o.cards} of ${who.free.length}`, '', () => { o.cards = (o.cards + 1) % (who.free.length + 1); render(); }));
+                const list = tradable(who);
+                list.forEach(sq => {
+                    const card = mini(sq);
+                    card.classList.add('tap');
+                    if (o.picks.has(sq)) card.classList.add('on');
+                    card.setAttribute('role', 'button');
+                    card.onclick = () => { o.picks.has(sq) ? o.picks.delete(sq) : o.picks.add(sq); render(); };
+                    col.appendChild(card);
+                });
+                if (!list.length) col.appendChild(el('p', '', 'No tradable property'));
+                cols.appendChild(col);
+            });
+            const empty = x => !x.picks.size && !x.cash && !x.cards;
+            const go = button(label, 'n-go', () => finish(d));
+            go.disabled = empty(d.give) && empty(d.get);
+            box.append(cols, el('p', 'n-sum', `${p.name} gives ${summary(d.give)}. ${q.name} gives ${summary(d.get)}.`), go, button('Cancel', '', () => finish(null)));
+        });
+    }
+
+    async function applyDeal(p, q, d) {
+        d.give.picks.forEach(sq => { own[sq.i].owner = q; });
+        d.get.picks.forEach(sq => { own[sq.i].owner = p; });
+        p.cash += d.get.cash - d.give.cash; q.cash += d.give.cash - d.get.cash;
+        const fromP = p.free.splice(0, d.give.cards), fromQ = q.free.splice(0, d.get.cards);
+        q.free.push(...fromP); p.free.push(...fromQ);
+        playSound('success'); draw(); say(`🤝 ${p.name} and ${q.name} made a deal.`);
+        await mortgageFee(q, [...d.give.picks]); await mortgageFee(p, [...d.get.picks]);
+    }
+
+    // What the computer thinks of a deal in which it receives "give" and hands over "get"
+    function judge(ai, human, d, itsIdea) {
+        const value = (o, to) => o.cash + o.cards * 50 + [...o.picks].reduce((sum, sq) => sum + sq.price * (own[sq.i].mortgaged ? .6 : 1) * (completes(to, sq) ? 2 : 1), 0);
+        const need = (itsIdea ? { Easy: .7, Medium: .85, Hard: .95, Extreme: 1.05 } : { Easy: .9, Medium: 1.1, Hard: 1.3, Extreme: 1.5 })[level];
+        const gets = value(d.give, ai), loses = value(d.get, human);
+        if ([...d.get.picks].some(sq => sq.type === 'P' && wholeGroup(ai, sq.group))) return { answer: 'no', why: 'will not break up a full set' };
+        if (gets >= loses * need) return { answer: 'yes' };
+        const short = Math.ceil((loses * need - gets) / 10) * 10;
+        if (gets >= loses * need * .6 && d.give.cash + short <= human.cash) return { answer: 'counter', deal: { give: side(d.give.picks, d.give.cash + short, d.give.cards), get: d.get } };
+        return { answer: 'no', why: 'wants a much better offer' };
+    }
+
+    // The offer on the table: accept it, change it, or walk away. Three counters at most
+    async function negotiate(human, ai, deal, itsIdea) {
+        let counters = 3;
+        for (;;) {
+            const choice = await sheet((box, finish) => {
+                box.appendChild(el('h2', '', `🤝 ${ai.emoji} ${ai.name} offers a deal`));
+                const cols = el('div', 'n-cols');
+                [[deal.get, `${human.name} gets`], [deal.give, `${human.name} gives`]].forEach(([o, heading]) => {
+                    const col = el('div', 'n-col');
+                    col.appendChild(el('h3', '', heading));
+                    o.picks.forEach(sq => col.appendChild(mini(sq)));
+                    if (o.cash) col.appendChild(el('div', 'n-cash', money(o.cash)));
+                    if (o.cards) col.appendChild(el('p', '', `${o.cards} jail card(s)`));
+                    if (!o.picks.size && !o.cash && !o.cards) col.appendChild(el('p', '', 'Nothing'));
+                    cols.appendChild(col);
+                });
+                const counter = button(`🔁 Counter (${counters} left)`, '', () => finish('counter'));
+                counter.disabled = !counters;
+                box.append(cols, button('✅ Accept', 'n-go', () => finish('yes')), counter, button('✖️ Decline', '', () => finish('no')));
+            });
+            if (choice === 'yes') return applyDeal(human, ai, deal);
+            if (choice === 'no') return say(`${human.name} turns down ${ai.name}’s offer.`);
+            const changed = await dealEditor(human, ai, deal, '🔁 Your counter-offer', 'Send counter-offer');
+            if (!changed) continue;
+            counters--;
+            const reply = judge(ai, human, changed, itsIdea);
+            if (reply.answer === 'yes') { await ask(ai.name, `${ai.name} accepts your offer.`, ['OK']); return applyDeal(human, ai, changed); }
+            if (reply.answer === 'no') return ask(ai.name, `No deal. ${ai.name} ${reply.why}.`, ['OK']);
+            deal = reply.deal;
+        }
     }
 
     async function trade(p) {
@@ -11729,39 +11896,17 @@ openMindGames = function (tab) {
         const k = await ask('🤝 Trade', `${p.name} trades with…`, others.map(x => `${x.emoji} ${x.name}`).concat('Cancel'));
         const q = others[k];
         if (!q) return;
-        // Sets with buildings cannot be traded until the buildings are sold
-        const free = who => arranged(who).filter(sq => sq.type !== 'P' || !group(sq.group).some(x => houses(x)));
-        const offer = async who => {
-            const picks = new Set();
-            let cash = 0, cards = 0;
-            for (;;) {
-                const list = free(who);
-                const i = await ask(`${who.name} gives`, `Cash: ${money(cash)}`, list.map(sq => `${picks.has(sq) ? '✅' : '⬜'} ${sq.name}`).concat('+ ₦50', '+ ₦200', 'Clear cash', 'Done', ...(who.free.length ? [`Jail cards: ${cards} of ${who.free.length}`] : [])));
-                if (i < list.length) picks.has(list[i]) ? picks.delete(list[i]) : picks.add(list[i]);
-                else if (i === list.length) cash = Math.min(who.cash, cash + 50);
-                else if (i === list.length + 1) cash = Math.min(who.cash, cash + 200);
-                else if (i === list.length + 2) cash = 0;
-                else if (i === list.length + 4) cards = (cards + 1) % (who.free.length + 1);
-                else return { picks: [...picks], cash, cards };
-            }
-        };
-        const a = await offer(p), b = await offer(q);
-        const text = o => [...o.picks.map(sq => sq.name), o.cash ? money(o.cash) : '', o.cards ? `${o.cards} jail card(s)` : ''].filter(Boolean).join(', ') || 'nothing';
-        if (q.cpu) {
-            const value = (o, to) => o.cash + o.cards * 50 + o.picks.reduce((t, sq) => t + sq.price * (completes(to, sq) ? 2 : 1), 0);
-            const margin = { Easy: .9, Medium: 1.1, Hard: 1.3, Extreme: 1.5 }[level];
-            // It never breaks up a set it already holds
-            if (b.picks.some(sq => sq.type === 'P' && wholeGroup(q, sq.group)) || value(a, q) < value(b, p) * margin) return ask(q.name, `No deal. ${q.name} wants a better offer.`, ['OK']);
+        const d = await dealEditor(p, q, { give: side(), get: side() }, `🤝 Trade with ${q.name}`, q.cpu ? 'Make offer' : 'Review deal');
+        if (!d) return;
+        if (!q.cpu) {
+            const yes = await ask('Do you both agree?', `${p.name} gives: ${summary(d.give)}\n${q.name} gives: ${summary(d.get)}`, ['✅ Both agree', '✖️ No deal']);
+            if (!yes) await applyDeal(p, q, d);
+            return;
         }
-        const yes = q.cpu ? 0 : await ask('Do you both agree?', `${p.name} gives: ${text(a)}\n${q.name} gives: ${text(b)}`, ['✅ Both agree', '✖️ No deal']);
-        if (yes) return;
-        if (q.cpu) await ask(q.name, 'Deal accepted.', ['OK']);
-        a.picks.forEach(sq => { own[sq.i].owner = q; }); b.picks.forEach(sq => { own[sq.i].owner = p; });
-        p.cash += b.cash - a.cash; q.cash += a.cash - b.cash;
-        const fromP = p.free.splice(0, a.cards), fromQ = q.free.splice(0, b.cards);
-        q.free.push(...fromP); p.free.push(...fromQ);
-        playSound('success'); draw();
-        await mortgageFee(q, a.picks); await mortgageFee(p, b.picks);
+        const reply = judge(q, p, d, false);
+        if (reply.answer === 'yes') { await ask(q.name, 'Deal accepted.', ['OK']); return applyDeal(p, q, d); }
+        if (reply.answer === 'no') return ask(q.name, `No deal. ${q.name} ${reply.why}.`, ['OK']);
+        await negotiate(p, q, reply.deal, false);
     }
 
     function sendToJail(p) { p.at = 10; p.jail = 1; again = false; playSound('error'); say(`🔒 ${p.name} goes to jail.`); draw(); }
@@ -11830,8 +11975,6 @@ openMindGames = function (tab) {
         }
         if (p.out) return;
         for (let i = 0; i < 7; i++) { dice = dice.map(() => 1 + Math.floor(Math.random() * 6)); draw(); await sleep(70); }
-        await dice3d(dice);
-        if (game !== run) return;
         const double = dice[0] === dice[1], total = dice[0] + dice[1];
         rolled = true; again = false;
         say(`${p.name} rolled ${total}${double ? ' (doubles)' : ''}.`);
@@ -11942,7 +12085,7 @@ openMindGames = function (tab) {
         own = {}; turn = 0;
         decks = {};
         Object.entries(DECKS).forEach(([name, list]) => { decks[name] = [...list].sort(() => Math.random() - .5); }); rolled = false; again = false; doubles = 0; busy = false; over = false; run++;
-        $('.n-setup').hidden = true; $('.n-play').hidden = false; $('.n-pop:not(.n-view):not(.n-show)').hidden = true; $('.n-view').hidden = true;
+        $('.n-setup').hidden = true; $('.n-play').hidden = false; $('.n-pop:not(.n-view):not(.n-show)').hidden = true; $('.n-view').hidden = true; $('.n-sheet').hidden = true;
         draw(); openingRoll();
     };
     $('.n-zoom').onclick = e => { const fit = $('.n-wrap').classList.toggle('fit'); e.target.textContent = fit ? '🔍 Enlarge board' : '🔍 Fit board'; };
@@ -11962,48 +12105,6 @@ openMindGames = function (tab) {
  .game-grid .game-card .play-badge { min-height:40px !important; padding:0 16px !important; font-size:14px !important; margin-top:auto !important; }
  .mind-grid { margin-top:12px !important; }
 }
-</style>
-<script>
-// Tumbling 3D dice for tablets and computers
-function dice3d(values) {
-    // Tablets and computers roll in place, without the popup
-    if (matchMedia('(min-width:600px)').matches) return Promise.resolve();
-    const size = 96;
-    const PIPS = { 1:[5], 2:[1,9], 3:[1,5,9], 4:[1,3,7,9], 5:[1,3,5,7,9], 6:[1,3,4,6,7,9] };
-    const SIDES = ['rotateY(0deg)', 'rotateY(90deg)', 'rotateX(90deg)', 'rotateX(-90deg)', 'rotateY(-90deg)', 'rotateY(180deg)'];
-    const SHOW = [[0,0], [0,-90], [-90,0], [90,0], [0,90], [0,180]];
-    const face = (n, turn) => `<div class="d3-face" style="transform:${turn} translateZ(${size / 2}px)">${[1,2,3,4,5,6,7,8,9].map(k => `<i class="${PIPS[n].includes(k) ? 'on' : ''}"></i>`).join('')}</div>`;
-    const core = SIDES.map(turn => `<div class="d3-core" style="transform:${turn} translateZ(${size / 2 - 3}px)"></div>`).join('');
-    const stage = document.createElement('div');
-    stage.className = 'd3-stage';
-    stage.style.setProperty('--d', size + 'px');
-    stage.innerHTML = `<div class="d3-row">${values.map(() => `<div class="d3-drop"><div class="d3-shadow"></div><div class="d3-tilt"><div class="d3-die">${core}${SIDES.map((turn, f) => face(f + 1, turn)).join('')}</div></div></div>`).join('')}</div><div class="d3-total">${values.length > 1 ? values.join(' + ') + ' = ' : ''}${values.reduce((x, y) => x + y)}</div>`;
-    document.body.appendChild(stage);
-    stage.querySelectorAll('.d3-die').forEach((die, k) => {
-        const [x, y] = SHOW[values[k] - 1], way = k ? -1 : 1, time = 1500 + k * 180;
-        die.animate([{ transform: `rotateX(${x - 1080}deg) rotateY(${y - 720 * way}deg) rotateZ(${360 * way}deg)` }, { transform: `rotateX(${x - 90}deg) rotateY(${y - 20 * way}deg) rotateZ(0deg)`, offset: .75 }, { transform: `rotateX(${x}deg) rotateY(${y}deg) rotateZ(0deg)` }], { duration: time, easing: 'cubic-bezier(.15,.6,.3,1)', fill: 'both' });
-        const drop = die.closest('.d3-drop');
-        drop.animate([{ transform: `translate(${-45 * way}vw,-35vh)` }, { transform: 'translate(0,0)', offset: .4 }, { transform: `translate(${20 * way}px,-130px)`, offset: .58 }, { transform: 'translate(0,0)', offset: .74 }, { transform: 'translate(0,-40px)', offset: .84 }, { transform: 'translate(0,0)', offset: .93 }, { transform: 'translate(0,-8px)', offset: .97 }, { transform: 'none' }], { duration: time, fill: 'both' });
-    });
-    [0, 600, 1100, 1350].forEach(t => setTimeout(() => playSound('timer'), t));
-    const total = stage.querySelector('.d3-total');
-    setTimeout(() => { total.classList.add('show'); playSound('point'); }, 1700);
-    return new Promise(done => setTimeout(() => { stage.remove(); done(); }, 2700));
-}
-</script>
-<style>
-.d3-stage { position:fixed; inset:0; z-index:90000; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:48px; background:radial-gradient(circle,#1e293bb3,#0f172ae6); overflow:hidden; }
-.d3-row { display:flex; gap:calc(var(--d) * .7); perspective:900px; }
-.d3-drop { position:relative; width:var(--d); height:var(--d); transform-style:preserve-3d; }
-.d3-shadow { position:absolute; left:5%; right:5%; bottom:-34%; height:22%; border-radius:50%; background:radial-gradient(#000a,#0000 70%); }
-.d3-tilt { width:100%; height:100%; transform:rotateX(-18deg) rotateY(-20deg); transform-style:preserve-3d; }
-.d3-die { position:relative; width:100%; height:100%; transform-style:preserve-3d; }
-.d3-face, .d3-core { position:absolute; inset:0; box-sizing:border-box; backface-visibility:hidden; }
-.d3-core { background:#c7d2fe; }
-.d3-face { display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr); padding:10%; background:linear-gradient(145deg,#fff 55%,#dbe4ff); border-radius:16%; box-shadow:inset 0 0 0 2px #c7d2fe; }
-.d3-face i.on { width:62%; aspect-ratio:1; place-self:center; border-radius:50%; background:radial-gradient(circle at 35% 30%,#6366f1,#312e81 70%); box-shadow:inset 0 3px 5px #0007; }
-.d3-total { padding:8px 28px; border-radius:999px; background:#fde047; color:#3b2a06; font-size:2rem; font-weight:900; opacity:0; transform:scale(.5); transition:.25s; }
-.d3-total.show { opacity:1; transform:scale(1); }
 </style>
 </body>
 </html>
