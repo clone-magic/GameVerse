@@ -64,6 +64,12 @@ Available in Royal Clash, Word Clash, Tic-Tac-Toe and Four in a Row.
 
 > If your browser or a preview window blocks background "Workers", the computer cannot move and Hint does not work. Download the file and open it in Chrome, Edge or Safari.
 
+## 🏙️ Nigerian Tycoon
+
+- Games save automatically and resume when reopened. **Finish game** ends or deletes one.
+- Money animations, a game log and a winner’s ceremony with stats.
+- House rules: Naija events (every two rounds), Free Parking jackpot, ₦400 for landing on GO, and no auctions.
+
 ## 📝 Word Clash
 
 - 2–4 players, or one player against the computer.

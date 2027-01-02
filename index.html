@@ -11395,6 +11395,18 @@ openMindGames = function (tab) {
 #nt .n-acts button { min-height:36px; font-size:13px !important; }
 #nt .n-step { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px; }
 #nt .n-step b { width:100%; font-size:1.2rem; } #nt .n-step button { min-width:44px; padding:0 8px; }
+#nt .n-float { position:fixed; z-index:7; pointer-events:none; font-size:1.5rem; font-weight:900; color:#fff; background:#7c3aed; padding:2px 10px; border-radius:999px; white-space:nowrap; }
+#nt .n-float.up { background:#fde047; color:#3b2a06; } #nt .n-float.cash { background:none; font-size:2rem; }
+#nt .n-event { font-size:2.6cqw; padding:.5cqw 1.5cqw; border-radius:99px; background:#fde047; color:#3b2a06; }
+#nt .n-box .n-own { color:#14532d; }
+#nt .n-podium { display:flex; align-items:flex-end; justify-content:center; gap:8px; }
+#nt .n-podium div { flex:1; max-width:180px; display:flex; flex-direction:column; justify-content:flex-start; gap:4px; padding:12px 4px; border-radius:16px 16px 0 0; background:#fff; color:#14532d; }
+#nt .n-podium b { font-size:2.4rem; } #nt .n-podium .p0 { order:2; min-height:190px; background:#fde047; } #nt .n-podium .p1 { order:1; min-height:155px; } #nt .n-podium .p2 { order:3; min-height:130px; }
+#nt .n-auc { z-index:6; }
+#nt .n-auc .n-band { color:#fff; font-weight:900; text-shadow:0 1px 3px #000a; }
+#nt .n-high { padding:12px; border-radius:16px; background:#fde047; color:#3b2a06; font-size:1.6rem; font-weight:900; }
+#nt .n-auc h3 { margin:0; font-size:1.05rem; }
+#nt .n-bids { max-height:130px; overflow-y:auto; flex:0 0 auto; font-weight:700; font-size:14px; border-top:2px solid #bbf7d0; padding-top:6px; }
 </style>
 <button type="button" class="n-close" aria-label="Close">✕</button>
 <div class="n-setup"><h2>🏙️ Nigerian Tycoon</h2><div class="sx-card"></div><p class="n-note"></p><button type="button" class="n-main n-start">Start game</button></div>
@@ -11404,12 +11416,13 @@ openMindGames = function (tab) {
 <button type="button" class="sx-chip n-zoom">🔍 Fit board</button>
 <div class="n-seats n-b"></div>
 <p class="n-status" aria-live="polite"></p>
-<div class="n-row"><button type="button" class="n-main" data-a="go">Roll dice</button><button type="button" class="sx-chip" data-a="manage">🏗️ Manage</button><button type="button" class="sx-chip" data-a="trade">🤝 Trade</button></div>
+<div class="n-row"><button type="button" class="n-main" data-a="go">Roll dice</button><button type="button" class="sx-chip" data-a="manage">🏗️ Manage</button><button type="button" class="sx-chip" data-a="trade">🤝 Trade</button><button type="button" class="sx-chip n-logbtn">📜 Log</button></div>
 <div class="n-row"><button type="button" class="sx-chip" data-a="end">🏁 Finish game</button></div>
 <div class="n-pop" hidden><div class="n-card"></div></div>
 <div class="n-pop n-view" hidden><div class="n-card"></div></div>
 <div class="n-pop n-show" hidden><div class="n-card"></div></div>
 <div class="n-sheet" hidden><div class="n-box"></div></div>
+<div class="n-pop n-auc" hidden><div class="n-card"></div></div>
 </div>
 </div>
 <script>
@@ -11447,9 +11460,110 @@ openMindGames = function (tab) {
     const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
     let bots = 0, level = 'Medium', chosen = [], folk = [], own = {}, turn = 0, rolled = false, doubles = 0, again = false, busy = false, over = false, run = 0, dice = [1, 1];
 
+    const RULES = { events: '🇳🇬 Naija events', pot: '💰 Free Parking jackpot', double: '✖️2 Land on GO for ₦400', noauction: '🚫 No auctions' };
+    const rules = new Set(['events']);
+    let log = [], pot = 0, round = 1, event = null, pending = false, earned = {}, visits = {};
+    const note = t => { log.unshift(`Round ${round}: ${t.replace(/\n/g, ' ')}`); log.length = Math.min(log.length, 120); };
+    // Each event lasts until the next one
+    const EVENTS = [
+        ['🎉 Detty December', 'Lagos rents are doubled: the airport, Badagry, National Theatre and Lekki Bridge.', { squares: [5, 29, 37, 39], times: 2 }],
+        ['⛽ Fuel price hike', 'Airport rents are doubled.', { type: 'T', times: 2 }],
+        ['🔌 NEPA took light', 'The dams earn no rent.', { type: 'U', times: 0 }],
+        ['📸 Tourism boom', 'Rents on the pink and orange sites are doubled.', { groups: [2, 3], times: 2 }],
+        ['💵 Salary week', 'Everyone collects ₦100.', { pay: 100 }],
+        ['🥳 Owambe Saturday', 'Everyone pays ₦40 to spray money.', { pay: -40 }],
+        ['🌧️ Rainy season flood', 'Owners pay ₦20 for every building.', { flood: 20 }],
+        ['🧾 Tax audit', 'The richest player pays ₦150.', { audit: 150 }]
+    ];
+    function rentTimes(sq) {
+        const e = event?.[2];
+        if (!e || e.times === undefined) return 1;
+        return e.squares?.includes(sq.i) || e.type === sq.type || (sq.type === 'P' && e.groups?.includes(sq.group)) ? e.times : 1;
+    }
+    async function newEvent() {
+        pending = false;
+        const pick = EVENTS.filter(x => x !== event);
+        event = pick[Math.floor(Math.random() * pick.length)];
+        note(`${event[0]}. ${event[1]}`);
+        await popCard(event[0], '#15803d', event[1], folk.every(p => p.cpu || p.out) || me().cpu);
+        const e = event[2], alive = folk.filter(p => !p.out);
+        if (e.pay) for (const p of alive) e.pay > 0 ? p.cash += e.pay : await charge(p, -e.pay);
+        if (e.flood) for (const p of alive) await charge(p, owned(p).reduce((a, sq) => a + houses(sq) * e.flood, 0));
+        if (e.audit) await charge(alive.filter(p => !p.out).reduce((a, b) => worth(b) > worth(a) ? b : a), e.audit);
+        draw();
+    }
+
+    // The game is kept in the browser after every action, so it can be resumed
+    const SAVE = 'gvTycoon';
+    function save() {
+        if (over || !folk.length) return;
+        const data = { folk: folk.map(({ asked, shown, ...p }) => p), own: Object.entries(own).map(([k, o]) => [k, { ...o, owner: folk.indexOf(o.owner) }]),
+            turn, rolled, again, doubles, dice, decks, level, log, pot, round, earned, visits, rules: [...rules], event: EVENTS.indexOf(event) };
+        try { localStorage.setItem(SAVE, JSON.stringify(data)); } catch (e) {}
+    }
+    function load() {
+        try {
+            const d = JSON.parse(localStorage.getItem(SAVE));
+            if (!d) return;
+            ({ folk, turn, rolled, again, doubles, dice, decks, level, log, pot, round, earned, visits } = d);
+            own = Object.fromEntries(d.own.map(([k, o]) => [k, { ...o, owner: folk[o.owner] }]));
+            rules.clear(); d.rules.forEach(r => rules.add(r));
+            event = EVENTS[d.event] || null;
+            over = false; busy = false; run++;
+        } catch (e) { folk = []; }
+    }
+
+    // Money that changed since the last look floats up, and flies from payer to receiver
+    function moneyMoments() {
+        const moved = folk.map((p, n) => ({ p, n, by: p.shown === undefined ? 0 : p.cash - p.shown }));
+        folk.forEach(p => { p.shown = p.cash; });
+        const changed = moved.filter(m => m.by);
+        if (!changed.length) return;
+        note(changed.map(m => `${m.p.name} ${m.by > 0 ? '+' : '−'}${money(Math.abs(m.by))}`).join(', '));
+        const spot = n => { const r = root.querySelector(`.n-seat[data-p="${n}"]`)?.getBoundingClientRect(); return r && { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
+        const fly = (text, cls, from, to, time, delay) => {
+            const x = el('div', cls, text);
+            x.style.left = from.x + 'px'; x.style.top = from.y + 'px';
+            root.appendChild(x);
+            x.animate([{ transform: 'translate(-50%,-50%)', opacity: 1 }, { transform: `translate(calc(-50% + ${to.x - from.x}px),calc(-50% + ${to.y - from.y}px))`, opacity: .2 }], { duration: time, delay, easing: 'ease-in-out', fill: 'both' }).onfinish = () => x.remove();
+        };
+        changed.forEach(m => {
+            const at = spot(m.n);
+            if (at) fly(`${m.by > 0 ? '+' : '−'}${money(Math.abs(m.by))}`, 'n-float ' + (m.by > 0 ? 'up' : ''), at, { x: at.x, y: at.y - 70 }, 1600, 0);
+        });
+        const payer = changed.find(m => m.by < 0), taker = changed.find(m => m.by > 0);
+        if (payer && taker && spot(payer.n) && spot(taker.n)) for (let k = 0; k < 6; k++) fly('💵', 'n-float cash', spot(payer.n), spot(taker.n), 800, k * 90);
+        playSound(taker ? 'success' : 'point');
+    }
+
+    function showLog() {
+        const card = $('.n-view .n-card');
+        card.innerHTML = '<h2>📜 Game log</h2>';
+        (log.length ? log : ['Nothing yet.']).forEach(line => card.appendChild(el('div', 'n-own', line)));
+        card.prepend(button('Close', '', () => { $('.n-view').hidden = true; }));
+        $('.n-view').hidden = false;
+    }
+
+    function ceremony(winner) {
+        const ranked = [...folk].sort((a, b) => (b === winner) - (a === winner) || worth(b) - worth(a));
+        const top = (map, label) => { const best = Object.entries(map).sort((a, b) => b[1] - a[1])[0]; return best ? `${BOARD[best[0]].name} (${label(best[1])})` : 'none yet'; };
+        sheet((box, finish) => {
+            const stand = el('div', 'n-podium');
+            ranked.slice(0, 3).forEach((p, n) => {
+                const step = el('div', 'p' + n);
+                step.append(el('b', '', p.emoji), el('span', '', ['🥇', '🥈', '🥉'][n] + ' ' + p.name), el('strong', '', money(worth(p))));
+                stand.appendChild(step);
+            });
+            box.append(el('h2', '', `🏆 ${winner.name} is the Nigerian Tycoon`), stand);
+            ranked.forEach(p => box.appendChild(el('div', 'n-own', `${p.emoji} ${p.name}: worth ${money(worth(p))}, rent collected ${money(p.rent || 0)}`)));
+            box.append(el('div', 'n-own', `💎 Best property: ${top(earned, money)}`), el('div', 'n-own', `👣 Most visited: ${top(visits, v => v + ' visits')}`),
+                button('Close', 'n-go', () => finish()));
+        });
+    }
+
     const sleep = ms => new Promise(done => setTimeout(done, ms));
     const me = () => folk[turn];
-    const say = t => { $('.n-status').textContent = t; };
+    const say = t => { $('.n-status').textContent = t; note(t); };
     const money = n => '₦' + n.toLocaleString();
     const owned = p => BOARD.filter(sq => own[sq.i]?.owner === p);
     // Same colours, airports and utilities stay together; sets of two or more come first
@@ -11467,7 +11581,7 @@ openMindGames = function (tab) {
 
     function ask(title, text, options) {
         return new Promise(done => {
-            const card = $('.n-pop:not(.n-view):not(.n-show) .n-card');
+            const card = $('.n-pop:not(.n-view):not(.n-show):not(.n-auc) .n-card');
             card.innerHTML = '<h2></h2><p></p>';
             card.querySelector('h2').textContent = title;
             const about = BOARD.find(x => x.price && title.endsWith(x.name));
@@ -11479,10 +11593,10 @@ openMindGames = function (tab) {
             options.forEach((label, i) => {
                 const b = document.createElement('button');
                 b.type = 'button'; b.textContent = label;
-                b.onclick = () => { $('.n-pop:not(.n-view):not(.n-show)').hidden = true; done(i); };
+                b.onclick = () => { $('.n-pop:not(.n-view):not(.n-show):not(.n-auc)').hidden = true; done(i); };
                 card.appendChild(b);
             });
-            $('.n-pop:not(.n-view):not(.n-show)').hidden = false;
+            $('.n-pop:not(.n-view):not(.n-show):not(.n-auc)').hidden = false;
             card.scrollTop = 0;
         });
     }
@@ -11631,7 +11745,7 @@ openMindGames = function (tab) {
             const bar = sq.type === 'P' ? `<i style="background:${GROUPS[sq.group]}">${h === 5 ? '🏨' : '🏠'.repeat(h)}</i>` : '';
             const cost = sq.price ? money(sq.price) : sq.name === 'Income Tax' ? 'Pay ₦200' : sq.name === 'Luxury Tax' ? 'Pay ₦100' : '';
             return `<button type="button" class="n-sq ${o?.mortgaged ? 'mort' : ''} ${!over && me().at === i ? 'cur' : ''}" data-i="${i}" style="grid-area:${row}/${col}">${bar}<span>${sq.name.replace(' International', '')}</span><small>${cost}</small><em>${here}</em>${o ? `<u style="background:${o.owner.colour}"></u>` : ''}</button>`;
-        }).join('') + `<div class="n-mid"><b>NIGERIAN TYCOON</b><div class="n-dice">${pips(dice[0])}${pips(dice[1])}</div><div>${me().emoji} ${me().name} is on ${BOARD[me().at].name}</div><div>Tap a square for details</div></div>`;
+        }).join('') + `<div class="n-mid"><b>NIGERIAN TYCOON</b><div class="n-dice">${pips(dice[0])}${pips(dice[1])}</div><div>${me().emoji} ${me().name} is on ${BOARD[me().at].name}</div><div>${rules.has('pot') ? '💰 Jackpot ' + money(pot) : 'Tap a square for details'}</div>${event ? `<div class="n-event">${event[0]}</div>` : ''}</div>`;
         // Half the players sit on one side of the board, half on the other
         const sides = [$('.n-a'), $('.n-b')];
         sides.forEach(x => { x.innerHTML = ''; });
@@ -11652,6 +11766,7 @@ openMindGames = function (tab) {
         // Keep the player on turn in view when the board is enlarged
         const here = board.querySelector(`[data-i="${me().at}"]`), wrap = $('.n-wrap');
         if (here) wrap.scrollTo({ left: here.offsetLeft - wrap.clientWidth / 2, top: here.offsetTop - wrap.clientHeight / 2 });
+        moneyMoments();
         const go = $('[data-a="go"]');
         go.textContent = rolled && !again ? 'End turn' : 'Roll dice';
         root.querySelectorAll('[data-a]').forEach(b => { b.disabled = busy || over || (me().cpu && b.dataset.a !== 'end'); });
@@ -11670,6 +11785,7 @@ openMindGames = function (tab) {
         if (p.out) return;
         p.cash -= amount;
         if (to) to.cash += amount;
+        else if (rules.has('pot')) pot += amount;
         draw();
     }
 
@@ -11700,25 +11816,59 @@ openMindGames = function (tab) {
         p.free = [];
     }
 
+    // A live auction panel: every bid stays on screen for everyone to follow
     async function auction(sq) {
+        if (rules.has('noauction')) {
+            await popCard('🚫 No auctions', '#475569', `${sq.name} stays with the bank. Auctions are switched off under House rules.`, me().cpu);
+            return;
+        }
+        const panel = $('.n-auc'), card = panel.firstElementChild, history = [], game = run;
         let bidders = folk.filter(p => !p.out), price = 0, leader = null, n = turn;
+        const show = (heading, buttons = []) => {
+            card.innerHTML = '';
+            const band = el('div', 'n-band', '🔨 AUCTION');
+            band.style.background = tint(sq);
+            card.append(band, el('h2', '', sq.name), el('p', '', `List price ${money(sq.price)}`),
+                el('div', 'n-high', leader ? `${money(price)} · ${leader.emoji} ${leader.name}` : 'No bids yet'), el('h3', '', heading), ...buttons);
+            if (history.length) {
+                const list = el('div', 'n-bids');
+                history.forEach(line => list.appendChild(el('div', '', line)));
+                card.appendChild(list);
+            }
+            panel.hidden = false;
+        };
+        const bid = (p, amount) => { price = amount; leader = p; history.unshift(`${p.emoji} ${p.name} bids ${money(price)}`); note(`${p.name} bids ${money(price)} for ${sq.name}.`); playSound('point'); };
+        const pass = p => { bidders = bidders.filter(x => x !== p); history.unshift(`${p.emoji} ${p.name} passes`); };
         while (bidders.length && !(bidders.length === 1 && leader === bidders[0])) {
+            if (game !== run) return;
             n = (n + 1) % folk.length;
             const p = folk[n];
             if (!bidders.includes(p) || p === leader) continue;
-            const steps = [10, 50, 100].filter(x => price + x <= p.cash);
             if (p.cpu) {
-                const value = sq.price * STYLE[level].bid * (completes(p, sq) ? 1.4 : 1);
-                if (price + 10 <= Math.min(value, p.cash - STYLE[level].keep / 2)) { price += 10; if (price + 40 <= value - 60) price += 40; leader = p; say(`${p.name} bids ${money(price)} for ${sq.name}.`); await sleep(500); }
-                else bidders = bidders.filter(x => x !== p);
-                continue;
+                show(`${p.emoji} ${p.name} is thinking…`);
+                await sleep(1100);
+                const value = sq.price * STYLE[level].bid * (completes(p, sq) ? 1.4 : 1), limit = Math.min(value, p.cash - STYLE[level].keep / 2);
+                if (price + 10 <= limit) bid(p, price + (price + 50 <= limit - 50 ? 50 : 10));
+                else pass(p);
+            } else {
+                await new Promise(done => {
+                    const options = [10, 50, 100].filter(x => price + x <= p.cash)
+                        .map(x => button(`Bid ${money(price + x)}`, '', () => { bid(p, price + x); done(); }));
+                    show(`${p.emoji} ${p.name}, your bid (cash ${money(p.cash)})`, [...options, button('Pass', '', () => { pass(p); done(); })]);
+                });
             }
-            const c = await ask(`🔨 Auction: ${sq.name}`, `${p.emoji} ${p.name} (${money(p.cash)})\nHighest: ${leader ? `${money(price)} by ${leader.name}` : 'no bids'}`, steps.map(x => `Bid ${money(price + x)}`).concat('Pass'));
-            if (c < steps.length) { price += steps[c]; leader = p; }
-            else bidders = bidders.filter(x => x !== p);
         }
+        if (game !== run) return;
         if (leader) { leader.cash -= price; own[sq.i] = { owner: leader, houses: 0 }; say(`🔨 ${leader.name} wins ${sq.name} for ${money(price)}.`); }
         else say(`Nobody bid for ${sq.name}.`);
+        await new Promise(done => {
+            let timer;
+            const close = () => { clearTimeout(timer); done(); };
+            show(leader ? `🎉 Sold to ${leader.name}!` : 'Nobody bought it.', [button('OK', '', close)]);
+            if (folk.every(p => p.cpu || p.out)) timer = setTimeout(close, 4000);
+        });
+        panel.hidden = true;
+        draw();
     }
 
     const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text !== undefined) x.textContent = text; return x; };
@@ -11915,25 +12065,33 @@ openMindGames = function (tab) {
         const way = steps > 0 ? 1 : -1;
         for (let n = 0; n < Math.abs(steps); n++) {
             p.at = (p.at + way + 40) % 40;
-            if (p.at === 0 && way > 0) { p.cash += 200; playSound('success'); }
+            if (p.at === 0 && way > 0) { p.cash += rules.has('double') && n === steps - 1 ? 400 : 200; playSound('success'); }
             draw(); playSound('timer'); await sleep(130);
         }
     }
 
     async function land(p, card) {
         const sq = BOARD[p.at], o = own[sq.i];
+        visits[sq.i] = (visits[sq.i] || 0) + 1;
+        if (sq.name === 'Free Parking' && pot) { await popCard('💰 JACKPOT', '#a16207', `${p.emoji} ${p.name} collects ${money(pot)}!`, p.cpu); p.cash += pot; pot = 0; }
         if (sq.price) {
             if (!o) {
                 const wants = p.cash - sq.price >= STYLE[level].keep || (completes(p, sq) && p.cash >= sq.price);
-                const c = p.cpu ? (wants ? 0 : 1) : await ask(sq.name, info(sq), p.cash >= sq.price ? [`Buy for ${money(sq.price)}`, '🔨 Auction it'] : ['🔨 Auction it']);
+                const c = p.cpu ? (wants ? 0 : 1) : await ask(sq.name, info(sq), p.cash >= sq.price ? [`Buy for ${money(sq.price)}`, rules.has('noauction') ? '✖️ Leave it' : '🔨 Auction it'] : [rules.has('noauction') ? '✖️ Leave it' : '🔨 Auction it']);
                 if (p.cash >= sq.price && c === 0) { p.cash -= sq.price; own[sq.i] = { owner: p, houses: 0 }; playSound('success'); say(`${p.name} buys ${sq.name}.`); }
                 else await auction(sq);
             } else if (o.owner !== p && !o.mortgaged) {
                 const count = owned(o.owner).filter(x => x.type === sq.type).length;
                 const thrown = card === 'utility' ? 2 + Math.floor(Math.random() * 6) + Math.floor(Math.random() * 6) : dice[0] + dice[1];
                 const rent = sq.type === 'T' ? 25 * 2 ** (count - 1) * (card === 'airport' ? 2 : 1) : sq.type === 'U' ? thrown * (card === 'utility' || count === 2 ? 10 : 4) : o.houses ? sq.rent[o.houses] : sq.rent[0] * (wholeGroup(o.owner, sq.group) ? 2 : 1);
-                await tell(p, sq.name, `${p.name} pays ${o.owner.name} ${money(rent)} rent.`, 'Pay');
-                await charge(p, rent, o.owner);
+                const due = rent * rentTimes(sq), before = p.cash;
+                if (due) {
+                    await tell(p, sq.name, `${p.name} pays ${o.owner.name} ${money(due)} rent.`, 'Pay');
+                    await charge(p, due, o.owner);
+                    const paid = p.out ? before : due;
+                    o.owner.rent = (o.owner.rent || 0) + paid;
+                    earned[sq.i] = (earned[sq.i] || 0) + paid;
+                } else say(`${sq.name}: no rent today.`);
             }
         } else if (sq.name === 'Income Tax' || sq.name === 'Luxury Tax') {
             const tax = sq.name === 'Income Tax' ? 200 : 100;
@@ -11995,23 +12153,28 @@ openMindGames = function (tab) {
         if (p) { p.points = (p.points || 0) + 1; if (teamModeEnabled && teams[p.team]) teams[p.team].points = (teams[p.team].points || 0) + 1; savePlayers(); renderAll(); }
         draw(); say(`🏆 ${winner.name} is the Nigerian Tycoon, worth ${money(worth(winner))}!${p ? ' +1 point' : ''}`);
         createConfetti(70); playSound('levelup');
+        localStorage.removeItem(SAVE);
+        ceremony(winner);
     }
 
     function endTurn() {
+        const before = turn;
         do { turn = (turn + 1) % folk.length; } while (me().out);
+        if (turn <= before) { round++; if (rules.has('events') && round % 2 === 0) pending = true; }
         rolled = false; again = false; doubles = 0;
         say(`${me().name}’s turn.`);
     }
 
     async function act(kind, auto) {
-        if (busy || over || (me().cpu && !auto)) return;
+        if (busy || over || (me().cpu && !auto && kind !== 'end')) return;
         busy = true; draw();
         const game = run;
         if (kind === 'go') { if (rolled && !again) endTurn(); else { if (me().cpu) { await proposeDeal(me()); improve(me()); } await roll(); } }
         if (kind === 'manage') await manage(me());
         if (kind === 'trade') await trade(me());
         if (kind === 'end') {
-            const c = await ask('Finish the game?', 'The player worth the most in cash, property and buildings wins.', ['Finish now', 'Keep playing']);
+            const c = await ask('Finish the game?', 'The player worth the most in cash, property and buildings wins. Your game is saved automatically.', ['Finish now', 'Keep playing', '🔄 Delete and start again']);
+            if (c === 2) { localStorage.removeItem(SAVE); folk = []; busy = false; run++; $('.n-play').hidden = true; $('.n-setup').hidden = false; return setup(); }
             if (c === 0) return finish(folk.filter(p => !p.out).reduce((a, b) => worth(b) > worth(a) ? b : a));
         }
         if (game !== run) return;
@@ -12021,7 +12184,15 @@ openMindGames = function (tab) {
         // With no people left in the game, the richest computer player wins
         if (left.every(x => x.cpu)) return finish(left.reduce((a, b) => worth(b) > worth(a) ? b : a));
         if (me().out) endTurn();
+        if (pending) {
+            busy = true; draw();
+            await newEvent();
+            if (game !== run) return;
+            busy = false;
+            if (me().out) endTurn();
+        }
         draw();
+        save();
         nudge();
     }
 
@@ -12038,7 +12209,7 @@ openMindGames = function (tab) {
         turn = folk.indexOf(tied[0]);
         await ask('🎲 Who starts?', `${lines.join('\n\nTie, roll again:\n')}\n\n${tied[0].name} goes first.`, ['Start']);
         if (game !== run) return;
-        busy = false; draw(); say(`${me().name} starts.`); nudge();
+        busy = false; draw(); say(`${me().name} starts.`); save(); nudge();
     }
 
     function setup() {
@@ -12063,6 +12234,14 @@ openMindGames = function (tab) {
         setupField(card, 'Computer players', String(bots), counts.map(String), k => { bots = counts[k]; setup(); });
         const levels = Object.keys(STYLE);
         if (bots) setupField(card, 'Difficulty', level, levels, k => { level = levels[k]; setup(); });
+        const houseRules = () => {
+            const keys = Object.keys(RULES);
+            openPicker('House rules', keys.map(k => `${rules.has(k) ? '✅' : '⬜'} ${RULES[k]}`), i => { rules.has(keys[i]) ? rules.delete(keys[i]) : rules.add(keys[i]); setup(); houseRules(); });
+            document.querySelector('#picker .picker-cancel').textContent = 'Done';
+        };
+        const row = el('div', 'sx-field');
+        row.append(el('span', '', 'House rules'), button(`${rules.size} on ▾`, 'sx-chip', houseRules));
+        card.appendChild(row);
         const ok = chosen.length >= 1 && chosen.length + bots >= 2;
         $('.n-note').textContent = ok ? 'Everyone starts with ₦2,000.' : 'Pick at least one player, and two in total.';
         $('.n-start').disabled = !ok;
@@ -12071,9 +12250,10 @@ openMindGames = function (tab) {
     window.openTycoon = function () {
         root.classList.add('open');
         // Returning to an unfinished game carries on where it stopped
+        if (!folk.length) load();
         const resume = folk.length && !over && !busy;
         $('.n-setup').hidden = resume; $('.n-play').hidden = !resume;
-        if (resume) { draw(); nudge(); } else setup();
+        if (resume) { $('.n-pop:not(.n-view):not(.n-show):not(.n-auc)').hidden = true; draw(); say(`${me().name}’s turn.`); nudge(); } else setup();
     };
     $('.n-close').onclick = () => root.classList.remove('open');
     $('.n-start').onclick = () => {
@@ -12082,12 +12262,14 @@ openMindGames = function (tab) {
         const bot = cpuPlayer(level);
         const cast = cpuCast(bot, chosen);
         for (let k = 0; k < bots; k++) folk.push({ name: cast[k].name, emoji: cast[k].emoji, colour: colours[folk.length], cash: 2000, at: 0, jail: 0, free: [], out: false, cpu: true });
+        log = []; pot = 0; round = 1; event = null; pending = false; earned = {}; visits = {};
         own = {}; turn = 0;
         decks = {};
         Object.entries(DECKS).forEach(([name, list]) => { decks[name] = [...list].sort(() => Math.random() - .5); }); rolled = false; again = false; doubles = 0; busy = false; over = false; run++;
-        $('.n-setup').hidden = true; $('.n-play').hidden = false; $('.n-pop:not(.n-view):not(.n-show)').hidden = true; $('.n-view').hidden = true; $('.n-sheet').hidden = true;
+        $('.n-setup').hidden = true; $('.n-play').hidden = false; $('.n-pop:not(.n-view):not(.n-show):not(.n-auc)').hidden = true; $('.n-view').hidden = true; $('.n-sheet').hidden = true; $('.n-auc').hidden = true;
         draw(); openingRoll();
     };
+    $('.n-logbtn').onclick = showLog;
     $('.n-zoom').onclick = e => { const fit = $('.n-wrap').classList.toggle('fit'); e.target.textContent = fit ? '🔍 Enlarge board' : '🔍 Fit board'; };
     $('.n-play').addEventListener('click', e => { const seat = e.target.closest('.n-seat'); if (seat) holdings(folk[seat.dataset.p]); });
     root.querySelectorAll('[data-a]').forEach(b => { b.onclick = () => act(b.dataset.a); });
